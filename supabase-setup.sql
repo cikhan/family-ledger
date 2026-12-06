@@ -14,8 +14,6 @@
 --     service_role(secret) 키는 절대 넣지 마세요.
 -- ============================================================
 
-create extension if not exists pgcrypto;
-
 -- ---------- 테이블 ----------
 create table if not exists public.ledger_entries (
   id             uuid primary key default gen_random_uuid(),
@@ -45,26 +43,29 @@ revoke all on public.ledger_entries  from anon, authenticated;
 revoke all on public.ledger_settings from anon, authenticated;
 
 -- ---------- PIN 확인 도우미 ----------
+-- PIN 은 PostgreSQL 내장 sha256() 으로 해시합니다. (pgcrypto 확장 불필요)
 create or replace function public._fl_pin_ok(p_pin text)
 returns boolean
-language sql
+language plpgsql
 stable
 security definer
-set search_path = public, extensions, pg_catalog
+set search_path = public, pg_catalog
 as $$
-  select exists (
+begin
+  return exists (
     select 1
     from public.ledger_settings s
     where s.id = 1
-      and s.pin_hash = encode(digest(coalesce(p_pin, ''), 'sha256'), 'hex')
+      and s.pin_hash = encode(sha256(convert_to(coalesce(p_pin, ''), 'UTF8')), 'hex')
   );
+end;
 $$;
 
 revoke all on function public._fl_pin_ok(text) from public;
 
 -- ---------- 기본 PIN = 1234 (앱 설정에서 변경) ----------
 insert into public.ledger_settings (id, pin_hash)
-select 1, encode(digest('1234', 'sha256'), 'hex')
+select 1, encode(sha256(convert_to('1234', 'UTF8')), 'hex')
 where not exists (select 1 from public.ledger_settings where id = 1);
 
 -- ---------- PIN 검증 ----------
@@ -73,7 +74,7 @@ returns boolean
 language sql
 stable
 security definer
-set search_path = public, extensions, pg_catalog
+set search_path = public, pg_catalog
 as $$
   select public._fl_pin_ok(p_pin);
 $$;
@@ -84,7 +85,7 @@ returns setof public.ledger_entries
 language plpgsql
 stable
 security definer
-set search_path = public, extensions, pg_catalog
+set search_path = public, pg_catalog
 as $$
 begin
   if not public._fl_pin_ok(p_pin) then
@@ -113,7 +114,7 @@ create or replace function public.ledger_add(
 returns public.ledger_entries
 language plpgsql
 security definer
-set search_path = public, extensions, pg_catalog
+set search_path = public, pg_catalog
 as $$
 declare
   v_row public.ledger_entries;
@@ -144,7 +145,7 @@ create or replace function public.ledger_update(
 returns public.ledger_entries
 language plpgsql
 security definer
-set search_path = public, extensions, pg_catalog
+set search_path = public, pg_catalog
 as $$
 declare
   v_row public.ledger_entries;
@@ -176,7 +177,7 @@ create or replace function public.ledger_delete(p_pin text, p_id uuid)
 returns boolean
 language plpgsql
 security definer
-set search_path = public, extensions, pg_catalog
+set search_path = public, pg_catalog
 as $$
 begin
   if not public._fl_pin_ok(p_pin) then
@@ -193,7 +194,7 @@ create or replace function public.set_family_pin(p_old text, p_new text)
 returns boolean
 language plpgsql
 security definer
-set search_path = public, extensions, pg_catalog
+set search_path = public, pg_catalog
 as $$
 begin
   if not public._fl_pin_ok(p_old) then
@@ -205,7 +206,7 @@ begin
   end if;
 
   update public.ledger_settings
-     set pin_hash = encode(digest(p_new, 'sha256'), 'hex'),
+     set pin_hash = encode(sha256(convert_to(p_new, 'UTF8')), 'hex'),
          updated_at = now()
    where id = 1;
 
