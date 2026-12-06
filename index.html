@@ -563,9 +563,9 @@ input[type="date"].text-input{min-height:46px;font-variant-numeric:tabular-nums}
       <fieldset class="field">
         <legend>구분</legend>
         <div class="chips pick">
-          <input type="radio" name="category" id="cat-my" value="my" style="--c:#2f6fed;--cs:#e9f0ff"><label for="cat-my"><span class="c-dot"></span>내 용돈</label>
-          <input type="radio" name="category" id="cat-wife" value="wife" style="--c:#d6427c;--cs:#fdebf2"><label for="cat-wife"><span class="c-dot"></span>와이프 용돈</label>
-          <input type="radio" name="category" id="cat-living" value="living" style="--c:#b7791f;--cs:#fdf3e2"><label for="cat-living"><span class="c-dot"></span>생활비</label>
+          <input type="radio" name="category" id="cat-my" value="my"><label for="cat-my" style="--c:#2f6fed;--cs:#e9f0ff"><span class="c-dot"></span>내 용돈</label>
+          <input type="radio" name="category" id="cat-wife" value="wife"><label for="cat-wife" style="--c:#d6427c;--cs:#fdebf2"><span class="c-dot"></span>와이프 용돈</label>
+          <input type="radio" name="category" id="cat-living" value="living"><label for="cat-living" style="--c:#b7791f;--cs:#fdf3e2"><span class="c-dot"></span>생활비</label>
         </div>
       </fieldset>
 
@@ -1487,7 +1487,7 @@ input[type="date"].text-input{min-height:46px;font-variant-numeric:tabular-nums}
         else { store.del(LS.pin); showLock(); }
       } catch (e) {
         console.error(e);
-        store.del(LS.pin);
+        // 일시적인 연결 실패로 저장된 PIN을 지우지는 않습니다.
         showLock();
         lockMsg(LIVE ? '서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.' : '', true);
       }
