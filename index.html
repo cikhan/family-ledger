@@ -409,6 +409,92 @@ input[type="date"].text-input{min-height:46px;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001s !important;transition-duration:.001s !important}
 }
+
+/* ================= 하단 탭 / 월말 카드정산 ================= */
+.page{padding-bottom:calc(var(--tabbar-h,78px) + 58px)}
+.fab{bottom:calc(var(--tabbar-h,78px) + 14px)}
+.toast-wrap{bottom:calc(var(--tabbar-h,78px) + 66px)}
+
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;gap:8px;
+  padding:6px max(12px,calc((100vw - 560px)/2 + 12px)) calc(6px + var(--safe-b));
+  background:rgba(255,255,255,.94);border-top:1px solid var(--line);
+  backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);
+  box-shadow:0 -4px 18px rgba(23,33,31,.06);
+}
+.tabbar button{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  border:none;background:transparent;color:var(--muted);font-size:11.5px;font-weight:700;
+  padding:7px 4px;border-radius:13px;letter-spacing:-.01em;transition:background .12s,color .12s;
+}
+.tabbar button .ico{font-size:18px;line-height:1}
+.tabbar button[aria-selected="true"]{background:var(--brand-soft);color:var(--brand-deep)}
+.tabbar button:active{background:var(--bg-soft)}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 13px;box-shadow:var(--shadow-sm)}
+.panel + .panel,.panel + .cards,.cards + .panel,.hero + .cards{margin-top:10px}
+.panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.panel-head h2{font-size:14px;letter-spacing:-.01em}
+.panel-head span{font-size:11.5px;color:var(--muted)}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+.bdown{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.brow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13px;min-width:0}
+.brow:last-child{border-bottom:none;padding-bottom:2px}
+.brow-name{flex:1;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brow-name i{font-style:normal;font-weight:600;font-size:11px;color:var(--muted);margin-left:4px}
+.brow-bar{flex:none;width:40px;height:5px;border-radius:99px;background:var(--bg-soft);overflow:hidden}
+.brow-bar>i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.brow-amt{flex:none;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.brow-amt .won{font-size:.74em;color:var(--muted);font-weight:700;margin-left:1px}
+
+.imp-actions{display:flex;gap:8px;margin-top:10px}
+.imp-actions .primary-btn{flex:1;padding:12px;font-size:14px;border-radius:12px}
+.imp-actions .ghost-btn{flex:none;padding:12px 14px;border-radius:12px;font-size:13.5px}
+.imp-undo{margin-top:9px}
+.imp-undo .secondary-btn{width:100%;text-align:center;align-self:stretch;padding:10px}
+.owner-pick{margin-top:2px}
+
+.cfilters{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.search-row{display:flex;gap:8px;align-items:center;min-width:0}
+.search-row .chips{flex:1;min-width:0}
+.cfilters>.text-input{padding:10px 12px;font-size:14px;background:var(--surface)}
+.select{
+  appearance:none;-webkit-appearance:none;flex:none;
+  border:1px solid var(--line);background:var(--surface);border-radius:11px;
+  padding:9px 30px 9px 11px;font-size:13px;font-weight:600;color:var(--ink);box-shadow:var(--shadow-sm);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236d7873' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 9px center;background-size:14px;
+  max-width:46vw;
+}
+.export-row{display:flex;gap:8px;margin:12px 0 0}
+.export-row .ghost-btn{flex:1;border-radius:12px;padding:10px;font-size:13px}
+
+.crow{display:flex;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow-sm);overflow:hidden}
+.crow-body{flex:1;min-width:0;display:flex;align-items:center;gap:11px;text-align:left;background:transparent;border:none;padding:12px 6px 12px 13px}
+.crow-body:active{background:var(--bg-soft)}
+.crow-del{flex:none;width:42px;align-self:stretch;border:none;border-left:1px solid var(--line);background:transparent;color:#b3bab6;font-size:15px;font-weight:700}
+.crow-del:active{background:var(--bg-soft)}
+.crow-del.armed{background:var(--danger);border-color:var(--danger);color:#fff;font-size:12px}
+.entry-amt.neg{color:var(--danger)}
+
+.preview{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;font-size:12.5px}
+.preview li{display:flex;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px dashed var(--line);min-width:0}
+.preview li>span:first-child{flex:none;width:46px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pv-memo{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pv-card{flex:none;color:var(--muted);max-width:78px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.preview li .num{flex:none;font-weight:700;font-variant-numeric:tabular-nums}
+.pv-more{color:var(--muted);justify-content:center;font-size:12px}
+.sheet-month{font-size:12px;color:var(--muted);padding:0 2px}
+
+@media (min-width:900px){
+  .page{padding-bottom:calc(96px + var(--safe-b))}
+  .fab{bottom:18px}
+  .toast-wrap{bottom:92px}
+  .tabbar{left:50%;right:auto;transform:translateX(-50%);bottom:16px;width:360px;padding:6px 8px;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-md)}
+  .cfilters{flex-direction:row;align-items:center}
+  .cfilters>.text-input{max-width:280px}
+}
 </style>
 </head>
 <body>
@@ -479,6 +565,7 @@ input[type="date"].text-input{min-height:46px;font-variant-numeric:tabular-nums}
   </div>
 
   <main class="page">
+    <div id="viewDaily">
     <div class="main-grid">
       <section class="summary" aria-label="이번 달 요약">
         <div class="hero">
@@ -537,9 +624,93 @@ input[type="date"].text-input{min-height:46px;font-variant-numeric:tabular-nums}
         <button type="button" class="add-row" id="addRow">＋ 지출 기록하기</button>
       </section>
     </div>
+    </div><!-- /viewDaily -->
+
+    <!-- ===== 월말 카드정산 ===== -->
+    <section id="viewCards" hidden>
+      <div class="main-grid">
+        <section class="summary" aria-label="카드 정산 요약">
+          <div class="hero">
+            <div class="hero-top">
+              <button type="button" class="month-btn" id="cardPrevMonth" aria-label="이전 달">‹</button>
+              <span class="month-label" id="cardMonthLabel">2026년 12월</span>
+              <button type="button" class="month-btn" id="cardNextMonth" aria-label="다음 달">›</button>
+            </div>
+            <p class="hero-kicker">부부 카드 정산 합계</p>
+            <p class="hero-total num" id="cardTotal">0<span class="won">원</span></p>
+            <p class="hero-meta" id="cardMeta">아직 올린 내역이 없어요</p>
+          </div>
+
+          <div class="cards two">
+            <div class="card" style="--c:#2f6fed">
+              <div class="card-head"><span class="card-dot"></span><span class="card-name">남편</span></div>
+              <p class="card-amount num" id="csum-husband">0<span class="won">원</span></p>
+              <p class="card-sub" id="csub-husband">0건 · 0%</p>
+              <div class="card-bar"><i id="cbar-husband"></i></div>
+            </div>
+            <div class="card" style="--c:#d6427c">
+              <div class="card-head"><span class="card-dot"></span><span class="card-name">아내</span></div>
+              <p class="card-amount num" id="csum-wife">0<span class="won">원</span></p>
+              <p class="card-sub" id="csub-wife">0건 · 0%</p>
+              <div class="card-bar"><i id="cbar-wife"></i></div>
+            </div>
+          </div>
+
+          <div class="panel" id="cardBreakdownPanel" hidden>
+            <div class="panel-head"><h2>카드사별 합계</h2><span id="cardBreakdownMeta"></span></div>
+            <ul class="bdown" id="cardBreakdown"></ul>
+          </div>
+        </section>
+
+        <section class="ledger" aria-label="카드 내역">
+          <div class="panel">
+            <div class="panel-head"><h2>카드 내역 올리기</h2><span>엑셀 · CSV</span></div>
+            <div class="chips pick owner-pick" id="uploadOwnerPick" role="radiogroup" aria-label="올리는 사람">
+              <input type="radio" name="uploadOwner" id="uo-husband" value="husband" checked><label for="uo-husband" style="--c:#2f6fed;--cs:#e9f0ff"><span class="c-dot"></span>남편</label>
+              <input type="radio" name="uploadOwner" id="uo-wife" value="wife"><label for="uo-wife" style="--c:#d6427c;--cs:#fdebf2"><span class="c-dot"></span>아내</label>
+            </div>
+            <div class="imp-actions">
+              <button type="button" class="primary-btn" id="cardUploadBtn">엑셀·CSV 올리기</button>
+              <button type="button" class="ghost-btn" id="cardManualBtn">직접 추가</button>
+            </div>
+            <input type="file" id="cardFile" accept=".xlsx,.xls,.xlsm,.csv,.txt" hidden>
+            <p class="fineprint" style="margin-top:9px">‘날짜·금액·내역·카드사’ 4열이면 헤더가 없어도 읽어요. 이미 들어 있는 내역은 건너뜁니다.</p>
+            <div class="imp-undo" id="cardUndoWrap" hidden><button type="button" class="secondary-btn" id="cardUndoBtn">방금 올린 내역 되돌리기</button></div>
+          </div>
+
+          <div class="cfilters">
+            <input id="cardSearch" class="text-input" type="search" placeholder="내역·카드사 검색" aria-label="카드 내역 검색" autocomplete="off">
+            <div class="search-row">
+              <div class="chips sub" id="cardOwnerFilter" role="group" aria-label="소유자 필터">
+                <button type="button" class="chip" data-owner="all" aria-pressed="true">전체</button>
+                <button type="button" class="chip" data-owner="husband" aria-pressed="false">남편</button>
+                <button type="button" class="chip" data-owner="wife" aria-pressed="false">아내</button>
+              </div>
+              <select id="cardCardFilter" class="select" aria-label="카드사 필터"><option value="all">카드 전체</option></select>
+            </div>
+          </div>
+
+          <div class="export-row">
+            <button type="button" class="ghost-btn" id="cardExportXlsx">통합 엑셀 저장</button>
+            <button type="button" class="ghost-btn" id="cardExportCsv">CSV 저장</button>
+          </div>
+
+          <div class="list-head">
+            <h2>카드 내역</h2>
+            <span id="cardListMeta">—</span>
+          </div>
+          <ul class="list" id="cardList"></ul>
+        </section>
+      </div>
+    </section>
   </main>
 
-  <button type="button" class="fab" id="fab"><span class="plus">＋</span> 기록</button>
+  <button type="button" class="fab" id="fab"><span class="plus">＋</span><span id="fabLabel">기록</span></button>
+
+  <nav class="tabbar" id="tabbar" aria-label="화면 선택">
+    <button type="button" id="tabDaily" data-tab="daily" aria-selected="true"><span class="ico" aria-hidden="true">📒</span>일일 가계부</button>
+    <button type="button" id="tabCards" data-tab="cards" aria-selected="false"><span class="ico" aria-hidden="true">💳</span>카드정산</button>
+  </nav>
 </div>
 
 <!-- ===== 입력/수정 시트 ===== -->
@@ -642,6 +813,70 @@ input[type="date"].text-input{min-height:46px;font-variant-numeric:tabular-nums}
     <button type="button" class="danger-btn wide" id="logoutBtn">로그아웃 (PIN 다시 입력)</button>
     <p class="fineprint">우리집 가계부 · 창일 · 와이프<br>기록은 가족 PIN을 아는 사람만 볼 수 있어요. PIN은 가족끼리만 공유해 주세요.</p>
   </div>
+</section>
+
+<!-- ===== 카드 엑셀 업로드 확인 시트 ===== -->
+<section id="importSheet" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="importTitle">
+  <div class="sheet-head">
+    <h2 id="importTitle">올린 내역 확인</h2>
+    <button type="button" class="icon-btn" data-close aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body">
+    <div class="setting-status" id="importSummary"></div>
+    <ul class="preview" id="importPreview"></ul>
+  </div>
+  <div class="sheet-foot">
+    <button type="button" class="danger-btn" id="importCancel">취소</button>
+    <button type="button" class="primary-btn" id="importSave">저장</button>
+  </div>
+</section>
+
+<!-- ===== 카드 내역 추가/수정 시트 ===== -->
+<section id="cardSheet" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="cardSheetTitle">
+  <form id="cardForm" novalidate>
+    <div class="sheet-head">
+      <h2 id="cardSheetTitle">카드 내역 추가</h2>
+      <button type="button" class="icon-btn" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p class="sheet-month" id="cardSheetMonth"></p>
+      <div class="amount-field">
+        <label for="cardAmount">금액</label>
+        <div class="amount-wrap">
+          <input id="cardAmount" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="금액(원)">
+          <span>원</span>
+        </div>
+      </div>
+
+      <fieldset class="field">
+        <legend>누구 카드</legend>
+        <div class="chips pick">
+          <input type="radio" name="cardOwner" id="co-husband" value="husband"><label for="co-husband" style="--c:#2f6fed;--cs:#e9f0ff"><span class="c-dot"></span>남편</label>
+          <input type="radio" name="cardOwner" id="co-wife" value="wife"><label for="co-wife" style="--c:#d6427c;--cs:#fdebf2"><span class="c-dot"></span>아내</label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label class="field-label" for="cardName">카드사</label>
+        <input id="cardName" class="text-input" type="text" maxlength="20" autocomplete="off" placeholder="예: 현대카드" list="cardSuggest">
+        <datalist id="cardSuggest"></datalist>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="cardMemo">내역</label>
+        <input id="cardMemo" class="text-input" type="text" maxlength="60" autocomplete="off" placeholder="예: 네이버(1/4)">
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="cardDate">이용일</label>
+        <input id="cardDate" class="text-input" type="date">
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <button type="button" class="danger-btn" id="cardDeleteBtn" hidden>삭제</button>
+      <button type="submit" class="primary-btn" id="cardSaveBtn">저장</button>
+    </div>
+  </form>
 </section>
 
 <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
@@ -890,6 +1125,7 @@ input[type="date"].text-input{min-height:46px;font-variant-numeric:tabular-nums}
     ym: currentYM(),
     cat: 'all',
     who: 'all',
+    tab: 'daily',
     entries: [],
     loading: false,
     editing: null,
@@ -1005,8 +1241,19 @@ input[type="date"].text-input{min-height:46px;font-variant-numeric:tabular-nums}
     $('#splash').hidden = true;
     $('#monthLabel').textContent = ymLabel(state.ym);
     renderModeBanner();
+    setTab(store.get(LS_TAB) || 'daily', true);
+    syncTabbarHeight();
     loadMonth();
   }
+
+  function syncTabbarHeight() {
+    const el = $('#tabbar');
+    if (!el) return;
+    const h = Math.round(el.getBoundingClientRect().height);
+    if (h > 0) document.documentElement.style.setProperty('--tabbar-h', h + 'px');
+  }
+  window.addEventListener('resize', syncTabbarHeight);
+  window.addEventListener('orientationchange', () => setTimeout(syncTabbarHeight, 120));
 
   function renderModeBanner() {
     const el = $('#modeBanner');
@@ -1224,17 +1471,22 @@ input[type="date"].text-input{min-height:46px;font-variant-numeric:tabular-nums}
     backdrop.hidden = true;
     entrySheet.hidden = true;
     settingsSheet.hidden = true;
+    $('#cardSheet').hidden = true;
+    $('#importSheet').hidden = true;
     document.body.style.overflow = '';
     state.editing = null;
     state.deleteArmed = false;
     deleteBtn.classList.remove('armed');
     deleteBtn.textContent = '삭제';
+    cstate.editing = null;
+    cstate.pending = null;
+    cstate.undoArmed = false;
+    cstate.delArmed = null;
   }
   $$('[data-close]').forEach(b => b.addEventListener('click', closeSheets));
   backdrop.addEventListener('click', closeSheets);
   document.addEventListener('keydown', (ev) => {
-    if (ev.key === 'Escape' && !entrySheet.hidden) closeSheets();
-    else if (ev.key === 'Escape' && !settingsSheet.hidden) closeSheets();
+    if (ev.key === 'Escape' && !backdrop.hidden) closeSheets();
   });
 
   function setRadio(name, value) {
@@ -1278,7 +1530,10 @@ input[type="date"].text-input{min-height:46px;font-variant-numeric:tabular-nums}
     closeSheets();
   }
 
-  $('#fab').addEventListener('click', () => openEntrySheet(null));
+  $('#fab').addEventListener('click', () => {
+    if (state.tab === 'cards') openCardSheet(null);
+    else openEntrySheet(null);
+  });
   $('#addRow').addEventListener('click', () => openEntrySheet(null));
 
   amountInput.addEventListener('input', () => {
@@ -1389,6 +1644,7 @@ input[type="date"].text-input{min-height:46px;font-variant-numeric:tabular-nums}
     return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
   }
   $('#csvBtn').addEventListener('click', () => {
+    if (state.tab === 'cards') { exportCardsCsv(); return; }
     const rows = filteredEntries();
     if (!rows.length) { toast('내보낼 내역이 없어요', true); return; }
     const lines = ['날짜,구분,결제수단,작성자,금액,내용'];
@@ -1467,6 +1723,988 @@ input[type="date"].text-input{min-height:46px;font-variant-numeric:tabular-nums}
     state.entries = [];
     closeSheets();
     showLock();
+  });
+
+  /* =========================================================
+     9.5) 월말 카드정산 — 부부 통합
+     ========================================================= */
+  const CARD_OWNERS = {
+    husband: { label: '남편', color: '#2f6fed', soft: '#e9f0ff' },
+    wife:    { label: '아내', color: '#d6427c', soft: '#fdebf2' },
+  };
+  const SUGGEST_CARDS = ['삼성카드','신한카드','현대카드','현대코스트코','현대카드하이패스','롯데카드','KB카드','우리카드','하나카드','BC카드','NH카드'];
+  const LS_CARDS = 'fl.cards.v1';
+  const LS_TAB = 'fl.tab';
+
+  const localCards = {
+    read() {
+      try {
+        const raw = localStorage.getItem(LS_CARDS);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    },
+    write(list) {
+      try { localStorage.setItem(LS_CARDS, JSON.stringify(list)); }
+      catch (e) { throw new Error('저장 공간이 부족해요.'); }
+    },
+    async list(ym) {
+      return this.read().filter(r => r.bill_ym === ym).map(normCardRow).sort(sortCards);
+    },
+    async add(data) {
+      const list = this.read();
+      const row = Object.assign({}, data, {
+        id: 'lc_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+        created_at: new Date().toISOString(),
+      });
+      list.push(row);
+      this.write(list);
+      return normCardRow(row);
+    },
+    async addMany(rows) {
+      const list = this.read();
+      const base = Date.now();
+      const made = rows.map((r, i) => Object.assign({}, r, {
+        id: 'lc_' + (base + i).toString(36) + Math.random().toString(36).slice(2, 6),
+        created_at: new Date(base + i).toISOString(),
+      }));
+      this.write(list.concat(made));
+      return made.length;
+    },
+    async update(id, data) {
+      const list = this.read();
+      const i = list.findIndex(x => x.id === id);
+      if (i < 0) throw new Error('내역을 찾을 수 없어요.');
+      list[i] = Object.assign({}, list[i], data);
+      this.write(list);
+      return normCardRow(list[i]);
+    },
+    async remove(id) {
+      this.write(this.read().filter(x => x.id !== id));
+      return true;
+    },
+    async removeBatch(batch) {
+      const list = this.read();
+      const keep = list.filter(x => x.batch !== batch);
+      this.write(keep);
+      return list.length - keep.length;
+    },
+  };
+
+  const supaCards = {
+    async list(ym) {
+      const rows = await supaDB.rpc('card_list', { p_pin: state.pin, p_bill_ym: ym });
+      return (rows || []).map(normCardRow).sort(sortCards);
+    },
+    async add(data) {
+      const row = await supaDB.rpc('card_add', {
+        p_pin: state.pin,
+        p_bill_ym: data.bill_ym,
+        p_spent_at: data.spent_at,
+        p_amount: data.amount,
+        p_memo: data.memo,
+        p_card: data.card,
+        p_owner: data.owner,
+        p_batch: data.batch || null,
+      });
+      return normCardRow(row || data);
+    },
+    async addMany(rows) {
+      const n = await supaDB.rpc('card_add_many', { p_pin: state.pin, p_items: rows });
+      return Number(n) || 0;
+    },
+    async update(id, data) {
+      const row = await supaDB.rpc('card_update', {
+        p_pin: state.pin,
+        p_id: id,
+        p_bill_ym: data.bill_ym,
+        p_spent_at: data.spent_at,
+        p_amount: data.amount,
+        p_memo: data.memo,
+        p_card: data.card,
+        p_owner: data.owner,
+      });
+      return normCardRow(row || data);
+    },
+    async remove(id) {
+      return (await supaDB.rpc('card_delete', { p_pin: state.pin, p_id: id })) === true;
+    },
+    async removeBatch(batch) {
+      return Number(await supaDB.rpc('card_delete_batch', { p_pin: state.pin, p_batch: batch })) || 0;
+    },
+  };
+
+  const cardBackend = LIVE ? supaCards : localCards;
+
+  function normCardRow(r) {
+    return {
+      id: r.id,
+      bill_ym: String(r.bill_ym || '').slice(0, 7),
+      spent_at: isoOrFallback(r.spent_at, r.bill_ym),
+      amount: Number(r.amount) || 0,
+      memo: r.memo || '',
+      card: r.card || '',
+      owner: r.owner === 'wife' ? 'wife' : 'husband',
+      batch: r.batch || null,
+      created_at: r.created_at || '',
+    };
+  }
+
+  // 'YYYY-MM-DD' 가 아니면 정산월 1일로 안전하게 대체 (날짜 입력 오류 방지)
+  function isoOrFallback(v, ym) {
+    const s = String(v || '').slice(0, 10);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+      const parts = s.split('-').map(Number);
+      const real = new Date(parts[0], parts[1], 0).getDate();
+      if (parts[1] >= 1 && parts[1] <= 12 && parts[2] >= 1 && parts[2] <= real) return s;
+    }
+    const base = /^\d{4}-\d{2}$/.test(String(ym || '')) ? String(ym) : currentYM();
+    return `${base}-01`;
+  }
+  function sortCards(a, b) {
+    if (a.spent_at !== b.spent_at) return a.spent_at < b.spent_at ? 1 : -1;
+    return String(b.created_at || '').localeCompare(String(a.created_at || ''));
+  }
+
+  const cstate = {
+    ym: currentYM(),
+    rows: [],
+    loaded: false,
+    loading: false,
+    owner: 'husband',
+    ownerFilter: 'all',
+    cardFilter: 'all',
+    search: '',
+    editing: null,
+    pending: null,
+    lastBatch: null,
+    undoArmed: false,
+    delArmed: null,
+  };
+  let cardDelTimer = null;
+  let cardSearchTimer = null;
+
+  async function loadCards() {
+    if (cstate.loading) return;
+    cstate.loading = true;
+    try {
+      cstate.rows = await cardBackend.list(cstate.ym);
+      cstate.loaded = true;
+      renderCards();
+    } catch (e) {
+      console.error(e);
+      cstate.rows = [];
+      renderCards();
+      toast(LIVE ? '카드 내역을 불러오지 못했어요. supabase-setup.sql 적용을 확인해 주세요.' : '카드 내역을 불러오지 못했어요.', true);
+    } finally {
+      cstate.loading = false;
+    }
+  }
+
+  function cardTotalsOf(rows) {
+    const map = new Map();
+    for (const r of rows) {
+      const k = r.card || '카드사 없음';
+      if (!map.has(k)) map.set(k, { card: k, sum: 0, count: 0 });
+      const o = map.get(k);
+      o.sum += Number(r.amount || 0);
+      o.count += 1;
+    }
+    return Array.from(map.values()).sort((a, b) => b.sum - a.sum);
+  }
+
+  function renderCards() {
+    renderCardSummary();
+    renderCardBreakdown();
+    renderCardFilters();
+    renderCardList();
+    renderUndo();
+  }
+
+  function renderCardSummary() {
+    const rows = cstate.rows;
+    const total = rows.reduce((s, r) => s + Number(r.amount || 0), 0);
+    const by = { husband: { sum: 0, count: 0 }, wife: { sum: 0, count: 0 } };
+    const cards = new Set();
+    for (const r of rows) {
+      by[r.owner].sum += Number(r.amount || 0);
+      by[r.owner].count += 1;
+      if (r.card) cards.add(r.card);
+    }
+
+    $('#cardMonthLabel').textContent = ymLabel(cstate.ym);
+    $('#cardTotal').innerHTML = `${won(total)}<span class="won">원</span>`;
+    $('#cardMeta').textContent = rows.length
+      ? `총 ${rows.length}건 · 카드 ${cards.size}개`
+      : '아직 올린 내역이 없어요';
+
+    for (const key of ['husband', 'wife']) {
+      const s = by[key].sum;
+      const c = by[key].count;
+      const pct = total > 0 ? Math.round((s / total) * 100) : 0;
+      $('#csum-' + key).innerHTML = `${won(s)}<span class="won">원</span>`;
+      $('#csub-' + key).textContent = `${c}건 · ${pct}%`;
+      $('#cbar-' + key).style.width = total > 0 ? Math.max(s > 0 ? 3 : 0, (s / total) * 100) + '%' : '0%';
+    }
+  }
+
+  function renderCardBreakdown() {
+    const list = cardTotals();
+    const panel = $('#cardBreakdownPanel');
+    if (!list.length) { panel.hidden = true; $('#cardBreakdown').innerHTML = ''; return; }
+    const total = list.reduce((s, x) => s + Math.max(0, x.sum), 0);
+    panel.hidden = false;
+    $('#cardBreakdownMeta').textContent = `${list.length}개 카드`;
+    $('#cardBreakdown').innerHTML = list.map(x => {
+      const pct = total > 0 ? Math.max(2, Math.round((x.sum / total) * 100)) : 0;
+      return `<li class="brow">
+        <span class="brow-name">${escapeHtml(x.card)}<i>${x.count}건</i></span>
+        <span class="brow-bar"><i style="width:${pct}%"></i></span>
+        <span class="brow-amt">${won(x.sum)}<span class="won">원</span></span>
+      </li>`;
+    }).join('');
+  }
+
+  function cardTotals() { return cardTotalsOf(cstate.rows); }
+
+  function renderCardFilters() {
+    const cards = cardTotals().map(x => x.card);
+    const sel = $('#cardCardFilter');
+    const opts = ['<option value="all">카드 전체</option>'].concat(
+      cards.map(c => `<option value="${escapeAttr(c)}">${escapeHtml(c)}</option>`)
+    );
+    sel.innerHTML = opts.join('');
+    if (cstate.cardFilter !== 'all' && !cards.includes(cstate.cardFilter)) cstate.cardFilter = 'all';
+    sel.value = cstate.cardFilter;
+    if (sel.value !== cstate.cardFilter) { cstate.cardFilter = 'all'; sel.value = 'all'; }
+    $$('#cardOwnerFilter .chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.owner === cstate.ownerFilter)));
+  }
+
+  function filteredCardRows() {
+    const q = cstate.search.trim().toLowerCase();
+    return cstate.rows.filter(r => {
+      if (cstate.ownerFilter !== 'all' && r.owner !== cstate.ownerFilter) return false;
+      if (cstate.cardFilter !== 'all' && (r.card || '카드사 없음') !== cstate.cardFilter) return false;
+      if (q) {
+        const hay = `${r.memo} ${r.card} ${CARD_OWNERS[r.owner].label}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }).slice().sort(sortCards);
+  }
+
+  function installLabel(memo) {
+    const m = String(memo || '').match(/\((\d+)\s*\/\s*(\d+)\)/);
+    return m ? `${m[1]}/${m[2]} 할부` : '';
+  }
+
+  function renderCardList() {
+    const ul = $('#cardList');
+    const rows = filteredCardRows();
+    const sum = rows.reduce((s, r) => s + Number(r.amount || 0), 0);
+    $('#cardListMeta').textContent = rows.length ? `${rows.length}건 · ${won(sum)}원` : '0건';
+
+    if (!rows.length) {
+      const has = cstate.rows.length > 0;
+      ul.innerHTML = `
+        <li class="empty">
+          <span class="emo">💳</span>
+          <strong>${has ? '조건에 맞는 내역이 없어요' : '이번 달 카드 내역이 없어요'}</strong>
+          <span>${has ? '검색어나 필터를 바꿔 보세요.' : '엑셀·CSV를 올리거나 <b>＋ 카드</b>로 직접 추가해 보세요.'}</span>
+        </li>`;
+      return;
+    }
+
+    const groups = new Map();
+    for (const r of rows) {
+      if (!groups.has(r.spent_at)) groups.set(r.spent_at, []);
+      groups.get(r.spent_at).push(r);
+    }
+
+    const today = todayISO();
+    const html = [];
+    for (const [date, items] of groups) {
+      const parts = date.split('-').map(Number);
+      const wd = WEEKDAYS[new Date(parts[0], parts[1] - 1, parts[2]).getDay()];
+      const daySum = items.reduce((s, r) => s + Number(r.amount || 0), 0);
+      html.push(`<li class="day-head">
+        <span class="d">${parts[1]}월 ${parts[2]}일 (${wd})</span>
+        ${date === today ? '<span class="today">오늘</span>' : ''}
+        <span class="sum">${won(daySum)}원</span>
+      </li>`);
+      for (const r of items) {
+        const o = CARD_OWNERS[r.owner];
+        const ins = installLabel(r.memo);
+        html.push(`<li>
+          <div class="crow" style="--c:${o.color};--cs:${o.soft}">
+            <button type="button" class="crow-body" data-card-id="${escapeAttr(r.id)}">
+              <span class="entry-dot" aria-hidden="true"></span>
+              <span class="entry-main">
+                <span class="entry-top">
+                  <span class="entry-cat">${o.label}</span>
+                  <span class="entry-memo ${r.memo ? '' : 'empty'}">${r.memo ? escapeHtml(r.memo) : '내용 없음'}</span>
+                </span>
+                <span class="entry-sub">${escapeHtml(r.card || '카드사 없음')}${ins ? ' · ' + ins : ''}</span>
+              </span>
+              <span class="entry-price"><span class="entry-amt${r.amount < 0 ? ' neg' : ''}">${won(r.amount)}<span class="won">원</span></span></span>
+            </button>
+            <button type="button" class="crow-del" data-del-id="${escapeAttr(r.id)}" aria-label="이 내역 삭제">✕</button>
+          </div>
+        </li>`);
+      }
+    }
+    ul.innerHTML = html.join('');
+  }
+
+  function renderUndo() {
+    const w = $('#cardUndoWrap');
+    const lb = cstate.lastBatch;
+    if (!lb || lb.ym !== cstate.ym) { w.hidden = true; return; }
+    w.hidden = false;
+    $('#cardUndoBtn').textContent = `방금 올린 ${lb.count}건 되돌리기`;
+    cstate.undoArmed = false;
+  }
+
+  /* ---------- 필터 조작 ---------- */
+  $('#cardOwnerFilter').addEventListener('click', (ev) => {
+    const b = ev.target.closest('button[data-owner]');
+    if (!b) return;
+    cstate.ownerFilter = b.dataset.owner;
+    renderCardFilters();
+    renderCardList();
+  });
+  $('#cardCardFilter').addEventListener('change', (ev) => {
+    cstate.cardFilter = ev.target.value;
+    renderCardList();
+  });
+  $('#cardSearch').addEventListener('input', (ev) => {
+    const v = ev.target.value;
+    clearTimeout(cardSearchTimer);
+    cardSearchTimer = setTimeout(() => { cstate.search = v; renderCardList(); }, 140);
+  });
+  $('#cardPrevMonth').addEventListener('click', () => {
+    cstate.ym = shiftYM(cstate.ym, -1);
+    cstate.cardFilter = 'all';
+    loadCards();
+  });
+  $('#cardNextMonth').addEventListener('click', () => {
+    cstate.ym = shiftYM(cstate.ym, 1);
+    cstate.cardFilter = 'all';
+    loadCards();
+  });
+  $('#uploadOwnerPick').addEventListener('change', (ev) => {
+    if (ev.target.name === 'uploadOwner') cstate.owner = ev.target.value;
+  });
+
+  /* ---------- 내역 삭제(두 번 눌러 확정) ---------- */
+  $('#cardList').addEventListener('click', async (ev) => {
+    const delBtn = ev.target.closest('[data-del-id]');
+    if (delBtn) {
+      const id = delBtn.dataset.delId;
+      if (cstate.delArmed !== id) {
+        cstate.delArmed = id;
+        delBtn.classList.add('armed');
+        delBtn.textContent = '삭제?';
+        clearTimeout(cardDelTimer);
+        cardDelTimer = setTimeout(() => {
+          cstate.delArmed = null;
+          delBtn.classList.remove('armed');
+          delBtn.textContent = '✕';
+        }, 3500);
+        return;
+      }
+      clearTimeout(cardDelTimer);
+      cstate.delArmed = null;
+      delBtn.disabled = true;
+      try {
+        await cardBackend.remove(id);
+        await loadCards();
+        toast('삭제했어요');
+      } catch (e) {
+        console.error(e);
+        toast('삭제에 실패했어요.', true);
+        delBtn.disabled = false;
+        delBtn.classList.remove('armed');
+        delBtn.textContent = '✕';
+      }
+      return;
+    }
+    const body = ev.target.closest('[data-card-id]');
+    if (body) {
+      const row = cstate.rows.find(r => String(r.id) === body.dataset.cardId);
+      if (row) openCardSheet(row);
+    }
+  });
+
+  /* ---------- 카드 내역 직접 추가/수정 ---------- */
+  const cardSheet = $('#cardSheet');
+  const cardForm = $('#cardForm');
+  const cardAmountInput = $('#cardAmount');
+
+  function setCardOwnerRadio(value) {
+    const el = cardForm.querySelector(`input[name="cardOwner"][value="${value}"]`);
+    if (el) el.checked = true;
+  }
+
+  function fillCardSuggest() {
+    const names = new Set(SUGGEST_CARDS);
+    for (const r of cstate.rows) if (r.card) names.add(r.card);
+    $('#cardSuggest').innerHTML = Array.from(names).map(n => `<option value="${escapeAttr(n)}"></option>`).join('');
+  }
+
+  function openCardSheet(row) {
+    cstate.editing = row ? row.id : null;
+    fillCardSuggest();
+    const adding = !row;
+    $('#cardSheetTitle').textContent = adding ? '카드 내역 추가' : '카드 내역 수정';
+    $('#cardSaveBtn').textContent = adding ? '저장' : '수정 저장';
+    $('#cardDeleteBtn').hidden = adding;
+    $('#cardDeleteBtn').classList.remove('armed');
+    $('#cardDeleteBtn').textContent = '삭제';
+    $('#cardSheetMonth').textContent = `정산월 ${ymLabel(cstate.ym)} · 이용일은 실제 결제한 날짜`;
+
+    if (row) {
+      cardAmountInput.value = won(row.amount);
+      setCardOwnerRadio(row.owner);
+      $('#cardName').value = row.card || '';
+      $('#cardMemo').value = row.memo || '';
+      $('#cardDate').value = row.spent_at;
+    } else {
+      cardAmountInput.value = '';
+      setCardOwnerRadio(cstate.owner);
+      const lastCard = store.get('fl.lastCard') || '';
+      $('#cardName').value = lastCard;
+      $('#cardMemo').value = '';
+      $('#cardDate').value = cstate.ym === currentYM() ? todayISO() : `${cstate.ym}-01`;
+    }
+    openSheet(cardSheet);
+    setTimeout(() => cardAmountInput.focus({ preventScroll: true }), 120);
+  }
+
+  cardAmountInput.addEventListener('input', () => {
+    const raw = cardAmountInput.value;
+    const neg = /^\s*[-−]/.test(raw);
+    const digits = raw.replace(/[^\d]/g, '').slice(0, 9);
+    cardAmountInput.value = digits ? (neg ? '-' : '') + Number(digits).toLocaleString('ko-KR') : (neg ? '-' : '');
+  });
+
+  cardForm.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const amount = Number(cardAmountInput.value.replace(/[^\d-]/g, ''));
+    if (!amount) {
+      toast('금액을 입력해 주세요', true);
+      cardAmountInput.focus();
+      return;
+    }
+    const ownerEl = cardForm.querySelector('input[name="cardOwner"]:checked');
+    const spentAt = isoOrFallback($('#cardDate').value, cstate.ym);
+    $('#cardDate').value = spentAt;
+    const data = {
+      bill_ym: cstate.ym,
+      spent_at: spentAt,
+      amount,
+      memo: $('#cardMemo').value.trim(),
+      card: $('#cardName').value.trim(),
+      owner: ownerEl ? ownerEl.value : 'husband',
+    };
+    const editing = cstate.editing;
+    const btn = $('#cardSaveBtn');
+    btn.disabled = true;
+    btn.textContent = '저장 중…';
+    try {
+      if (editing) await cardBackend.update(editing, data);
+      else await cardBackend.add(Object.assign({ batch: null }, data));
+      if (data.card) store.set('fl.lastCard', data.card);
+      cstate.owner = data.owner;
+      const upRadio = document.querySelector(`input[name="uploadOwner"][value="${data.owner}"]`);
+      if (upRadio) upRadio.checked = true;
+      closeSheets();
+      await loadCards();
+      toast(editing ? '수정했어요' : '추가했어요');
+    } catch (e) {
+      console.error(e);
+      toast('저장에 실패했어요.', true);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = editing ? '수정 저장' : '저장';
+    }
+  });
+
+  $('#cardDeleteBtn').addEventListener('click', async () => {
+    if (!cstate.editing) return;
+    const btn = $('#cardDeleteBtn');
+    if (!btn.classList.contains('armed')) {
+      btn.classList.add('armed');
+      btn.textContent = '정말 삭제할까요?';
+      setTimeout(() => { btn.classList.remove('armed'); btn.textContent = '삭제'; }, 4000);
+      return;
+    }
+    const id = cstate.editing;
+    btn.disabled = true;
+    try {
+      await cardBackend.remove(id);
+      closeSheets();
+      await loadCards();
+      toast('삭제했어요');
+    } catch (e) {
+      console.error(e);
+      toast('삭제에 실패했어요.', true);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  $('#cardManualBtn').addEventListener('click', () => openCardSheet(null));
+
+  /* =========================================================
+     9.6) 엑셀/CSV 읽기 (SheetJS + 자체 CSV 파서)
+     ========================================================= */
+  const CARD_HEADER_KEYS = {
+    date: ['날짜', '이용일', '사용일', '거래일', '승인일', '결제일', '일자'],
+    amount: ['금액', '결제금액', '승인금액', '이용금액', '청구금액'],
+    memo: ['내역', '내용', '사용처', '가맹점', '이용내역', '상호', '품목'],
+    card: ['카드사', '카드명', '카드종류', '카드', '결제수단'],
+    owner: ['소유자', '사용자', '명의', '누구'],
+  };
+
+  let sheetJsPromise = null;
+  function loadSheetJS() {
+    if (window.XLSX) return Promise.resolve(window.XLSX);
+    if (sheetJsPromise) return sheetJsPromise;
+    const urls = [
+      'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',
+      'https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js',
+      'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js',
+    ];
+    sheetJsPromise = new Promise((resolve, reject) => {
+      let i = 0;
+      const tryNext = () => {
+        if (i >= urls.length) { reject(new Error('엑셀 읽기 도구를 불러오지 못했어요. CSV로 저장해 올려 주세요.')); return; }
+        const s = document.createElement('script');
+        s.src = urls[i++];
+        s.async = true;
+        s.onload = () => { if (window.XLSX) resolve(window.XLSX); else tryNext(); };
+        s.onerror = () => { s.remove(); tryNext(); };
+        document.head.appendChild(s);
+      };
+      tryNext();
+    }).catch(e => { sheetJsPromise = null; throw e; });
+    return sheetJsPromise;
+  }
+
+  function parseCsvText(text) {
+    const rows = [];
+    let row = [];
+    let cell = '';
+    let inQ = false;
+    const s = String(text || '').replace(/\r\n?/g, '\n');
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      if (inQ) {
+        if (ch === '"') {
+          if (s[i + 1] === '"') { cell += '"'; i++; }
+          else inQ = false;
+        } else cell += ch;
+      } else if (ch === '"') {
+        inQ = true;
+      } else if (ch === ',') {
+        row.push(cell); cell = '';
+      } else if (ch === '\n') {
+        row.push(cell); rows.push(row); row = []; cell = '';
+      } else {
+        cell += ch;
+      }
+    }
+    if (cell.length || row.length) { row.push(cell); rows.push(row); }
+    return rows.filter(r => r.some(c => String(c).trim() !== ''));
+  }
+
+  async function readTextAuto(file) {
+    const buf = await file.arrayBuffer();
+    let text = new TextDecoder('utf-8').decode(buf);
+    if (text.includes('\uFFFD')) {
+      try { text = new TextDecoder('euc-kr').decode(buf); } catch (e) { /* euc-kr 미지원 시 UTF-8 결과 유지 */ }
+    }
+    return text.replace(/^\uFEFF/, '');
+  }
+
+  function parseMoney(v) {
+    if (typeof v === 'number' && isFinite(v)) return Math.round(v);
+    let s = String(v == null ? '' : v).trim();
+    if (!s) return NaN;
+    const neg = /^[-(−]/.test(s) || s.includes('△');
+    s = s.replace(/[^\d.]/g, '');
+    if (!s) return NaN;
+    const n = Number(s);
+    if (!isFinite(n)) return NaN;
+    return Math.round(neg ? -Math.abs(n) : n);
+  }
+
+  function excelSerialToParts(n) {
+    const ms = Math.round((n - 25569) * 86400 * 1000);
+    const d = new Date(ms);
+    if (isNaN(d.getTime())) return null;
+    return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate() };
+  }
+
+  function parseDateParts(v) {
+    if (v instanceof Date && !isNaN(v.getTime())) return { y: v.getFullYear(), m: v.getMonth() + 1, d: v.getDate() };
+    if (typeof v === 'number' && v > 20000 && v < 80000) return excelSerialToParts(v);
+    const s = String(v == null ? '' : v).trim();
+    if (!s) return null;
+    let m = s.match(/(\d{4})\s*[-./년]\s*(\d{1,2})\s*[-./월]\s*(\d{1,2})/);
+    if (m) return { y: Number(m[1]), m: Number(m[2]), d: Number(m[3]) };
+    m = s.match(/^(\d{1,2})\s*[-./월]\s*(\d{1,2})/);
+    if (m) return { m: Number(m[1]), d: Number(m[2]) };
+    m = s.match(/^(\d{4})(\d{2})(\d{2})$/);
+    if (m) return { y: Number(m[1]), m: Number(m[2]), d: Number(m[3]) };
+    return null;
+  }
+
+  function resolveSpentAt(parts, ym) {
+    if (!parts) return null;
+    let { y, m, d } = parts;
+    if (!m || !d || m < 1 || m > 12 || d < 1 || d > 31) return null;
+    const bill = ymParts(ym);
+    if (!y) y = m > bill.m ? bill.y - 1 : bill.y;
+    const dim = new Date(y, m, 0).getDate();
+    if (d > dim) return null;
+    return `${y}-${pad2(m)}-${pad2(d)}`;
+  }
+
+  function detectHeader(rows2d) {
+    for (let i = 0; i < Math.min(rows2d.length, 8); i++) {
+      const row = rows2d[i] || [];
+      const found = {};
+      for (let j = 0; j < row.length; j++) {
+        const t = String(row[j] == null ? '' : row[j]).replace(/\s/g, '').replace(/[()\[\]]/g, '');
+        if (!t || t.length > 8) continue;
+        for (const k in CARD_HEADER_KEYS) {
+          if (found[k] === undefined && CARD_HEADER_KEYS[k].some(w => t === w || t.includes(w))) found[k] = j;
+        }
+      }
+      if (found.date !== undefined && found.amount !== undefined) return { map: found, start: i + 1 };
+    }
+    return null;
+  }
+
+  function parseCardTable(rows2d, ym) {
+    const items = [];
+    const skipped = [];
+    if (!Array.isArray(rows2d) || !rows2d.length) return { items, skipped, header: false };
+
+    const head = detectHeader(rows2d);
+    const map = head ? head.map : { date: 0, amount: 1, memo: 2, card: 3 };
+    const start = head ? head.start : 0;
+
+    for (let i = start; i < rows2d.length; i++) {
+      const row = rows2d[i] || [];
+      if (!row.length) continue;
+      if (row.every(c => String(c == null ? '' : c).trim() === '')) continue;
+      const first = String(row[0] == null ? '' : row[0]).trim();
+      if (/^(합\s*계|총\s*합\s*계|총\s*계|소\s*계|계|total|sub\s*total)/i.test(first)) {
+        skipped.push({ row: i + 1, reason: '합계 줄' });
+        continue;
+      }
+      const spent_at = resolveSpentAt(parseDateParts(row[map.date]), ym);
+      if (!spent_at) { skipped.push({ row: i + 1, reason: '날짜 없음' }); continue; }
+      const amount = parseMoney(row[map.amount]);
+      if (!isFinite(amount) || amount === 0) { skipped.push({ row: i + 1, reason: '금액 없음' }); continue; }
+      const memo = map.memo !== undefined && row[map.memo] != null ? String(row[map.memo]).trim() : '';
+      const card = map.card !== undefined && row[map.card] != null ? String(row[map.card]).trim() : '';
+      let owner;
+      if (map.owner !== undefined && row[map.owner] != null) {
+        const t = String(row[map.owner]).trim();
+        if (/아내|와이프|부인|wife|엄마/i.test(t)) owner = 'wife';
+        else if (/남편|창일|husband|아빠/i.test(t)) owner = 'husband';
+      }
+      items.push({ spent_at, amount, memo, card, owner });
+    }
+    return { items, skipped, header: !!head };
+  }
+
+  async function readWorkbookTables(file) {
+    const XLSX = await loadSheetJS();
+    const buf = await file.arrayBuffer();
+    const wb = XLSX.read(buf, { type: 'array', cellDates: true });
+    const tables = [];
+    for (const name of wb.SheetNames) {
+      const ws = wb.Sheets[name];
+      if (!ws) continue;
+      try {
+        tables.push(XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, cellDates: true, defval: '', blankrows: false }));
+      } catch (e) { /* 시트 하나 실패는 건너뜀 */ }
+    }
+    return tables;
+  }
+
+  async function parseCardFile(file) {
+    const name = String(file.name || '').toLowerCase();
+    let tables = [];
+    if (name.endsWith('.csv') || name.endsWith('.txt')) {
+      tables = [parseCsvText(await readTextAuto(file))];
+    } else if (/\.(xlsx|xls|xlsm|xlsb)$/.test(name)) {
+      tables = await readWorkbookTables(file);
+    } else {
+      const buf = await file.arrayBuffer();
+      const isZip = buf.byteLength > 4 && new Uint8Array(buf)[0] === 0x50 && new Uint8Array(buf)[1] === 0x4B;
+      tables = isZip ? await readWorkbookTables(file) : [parseCsvText(await readTextAuto(file))];
+    }
+    let best = null;
+    for (const t of tables) {
+      const r = parseCardTable(t, cstate.ym);
+      if (!best || r.items.length > best.items.length) best = r;
+    }
+    return best || { items: [], skipped: [], header: false };
+  }
+
+  function cardDupKey(r) {
+    return [r.spent_at, r.amount, String(r.memo || '').trim(), String(r.card || '').trim(), r.owner].join('|');
+  }
+
+  $('#cardUploadBtn').addEventListener('click', () => $('#cardFile').click());
+  $('#cardFile').addEventListener('change', async (ev) => {
+    const file = ev.target.files && ev.target.files[0];
+    ev.target.value = '';
+    if (!file) return;
+    const ownerEl = document.querySelector('input[name="uploadOwner"]:checked');
+    const owner = ownerEl ? ownerEl.value : cstate.owner;
+    const btn = $('#cardUploadBtn');
+    const oldText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = '읽는 중…';
+    try {
+      const parsed = await parseCardFile(file);
+      if (!parsed.items.length) {
+        toast(parsed.skipped.length ? '읽을 수 있는 내역이 없어요. 양식을 확인해 주세요.' : '내역이 비어 있어요.', true);
+        return;
+      }
+      const existing = cstate.loaded ? cstate.rows : await cardBackend.list(cstate.ym);
+      const counts = new Map();
+      for (const r of existing) {
+        const k = cardDupKey(r);
+        counts.set(k, (counts.get(k) || 0) + 1);
+      }
+      const fresh = [];
+      let dups = 0;
+      for (const r of parsed.items) {
+        const row = Object.assign({}, r, { owner: r.owner || owner, bill_ym: cstate.ym });
+        const k = cardDupKey(row);
+        const n = counts.get(k) || 0;
+        if (n > 0) { counts.set(k, n - 1); dups++; continue; }
+        fresh.push(row);
+      }
+      cstate.pending = {
+        file: file.name,
+        owner,
+        total: parsed.items.length,
+        items: fresh,
+        dups,
+        skipped: parsed.skipped,
+      };
+      renderImportSheet();
+      openSheet($('#importSheet'));
+    } catch (e) {
+      console.error(e);
+      toast(e && e.message ? e.message : '파일을 읽지 못했어요.', true);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = oldText;
+    }
+  });
+
+  function renderImportSheet() {
+    const p = cstate.pending;
+    if (!p) return;
+    const sum = p.items.reduce((s, r) => s + Number(r.amount || 0), 0);
+    const badRows = p.skipped.filter(s => s.reason !== '합계 줄');
+    const owners = Array.from(new Set(p.items.map(r => r.owner || p.owner)));
+    const ownerText = owners.length === 0
+      ? `${CARD_OWNERS[p.owner].label} 카드`
+      : owners.length > 1 ? '파일의 소유자 열 기준' : `${(CARD_OWNERS[owners[0]] || CARD_OWNERS.husband).label} 카드`;
+    $('#importSummary').innerHTML =
+      `<b>${escapeHtml(p.file)}</b><br>` +
+      `읽은 내역 <b>${p.total}건</b>` +
+      (p.dups ? ` · 이미 있어 건너뛸 <b>${p.dups}건</b>` : '') +
+      (badRows.length ? ` · 못 읽은 줄 <b>${badRows.length}줄</b>` : '') +
+      `<br>저장할 내역 <b>${p.items.length}건 · ${won(sum)}원</b><br>` +
+      `${ownerText} · ${ymLabel(cstate.ym)} 정산`;
+    $('#importPreview').innerHTML = p.items.slice(0, 30).map(r =>
+      `<li><span>${Number(r.spent_at.slice(5, 7))}/${Number(r.spent_at.slice(8, 10))}</span>` +
+      `<span class="pv-memo">${escapeHtml(r.memo || '—')}</span>` +
+      `<span class="pv-card">${escapeHtml(r.card || '')}</span>` +
+      `<span class="num">${won(r.amount)}</span></li>`
+    ).join('') + (p.items.length > 30 ? `<li class="pv-more">외 ${p.items.length - 30}건 더 있어요</li>` : '');
+    const saveBtn = $('#importSave');
+    saveBtn.disabled = p.items.length === 0;
+    saveBtn.textContent = p.items.length ? `저장 (${p.items.length}건)` : '저장할 내역 없음';
+  }
+
+  $('#importCancel').addEventListener('click', () => { cstate.pending = null; closeSheets(); });
+
+  $('#importSave').addEventListener('click', async () => {
+    const p = cstate.pending;
+    if (!p || !p.items.length) return;
+    const batch = 'b_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    const rows = p.items.map(r => Object.assign({}, r, { bill_ym: cstate.ym, owner: r.owner || p.owner, batch }));
+    const btn = $('#importSave');
+    btn.disabled = true;
+    btn.textContent = '저장 중…';
+    try {
+      const n = await cardBackend.addMany(rows);
+      cstate.pending = null;
+      closeSheets();
+      if (LIVE && Number(n) === 0) {
+        toast('저장된 내역이 없어요. supabase-setup.sql 적용을 확인해 주세요.', true);
+      } else {
+        cstate.lastBatch = { batch, count: rows.length, ym: cstate.ym };
+        await loadCards();
+        toast(`${rows.length}건 저장했어요`);
+      }
+    } catch (e) {
+      console.error(e);
+      toast('저장에 실패했어요.', true);
+      btn.disabled = false;
+      renderImportSheet();
+    }
+  });
+
+  $('#cardUndoBtn').addEventListener('click', async () => {
+    const lb = cstate.lastBatch;
+    const btn = $('#cardUndoBtn');
+    if (!lb) return;
+    if (!cstate.undoArmed) {
+      cstate.undoArmed = true;
+      btn.textContent = `정말 ${lb.count}건 되돌릴까요?`;
+      setTimeout(() => { if (cstate.undoArmed) { cstate.undoArmed = false; renderUndo(); } }, 4000);
+      return;
+    }
+    cstate.undoArmed = false;
+    btn.disabled = true;
+    try {
+      const n = await cardBackend.removeBatch(lb.batch);
+      cstate.lastBatch = null;
+      await loadCards();
+      toast(`${n}건 되돌렸어요`);
+    } catch (e) {
+      console.error(e);
+      toast('되돌리기에 실패했어요.', true);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  /* ---------- 내보내기 ---------- */
+  function cardExportRows() { return filteredCardRows(); }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function exportCardsCsv() {
+    const rows = cardExportRows();
+    if (!rows.length) { toast('내보낼 카드 내역이 없어요', true); return; }
+    const lines = ['날짜,금액,내역,카드사,소유자'];
+    let total = 0;
+    for (const r of rows) {
+      total += Number(r.amount || 0);
+      lines.push([
+        `${Number(r.spent_at.slice(5, 7))}/${Number(r.spent_at.slice(8, 10))}`,
+        r.amount,
+        r.memo || '',
+        r.card || '',
+        CARD_OWNERS[r.owner].label,
+      ].map(csvCell).join(','));
+    }
+    lines.push(['합계', total, `${rows.length}건`, '', ''].map(csvCell).join(','));
+    const tag = cstate.ownerFilter === 'all' ? '' : `_${CARD_OWNERS[cstate.ownerFilter].label}`;
+    downloadBlob(new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }), `카드정산_${cstate.ym}${tag}.csv`);
+    toast(`${rows.length}건 CSV로 저장했어요`);
+  }
+
+  async function exportCardsXlsx() {
+    const rows = cardExportRows();
+    if (!rows.length) { toast('내보낼 카드 내역이 없어요', true); return; }
+    const btn = $('#cardExportXlsx');
+    const oldText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = '만드는 중…';
+    try {
+      const XLSX = await loadSheetJS();
+      const aoa = [['날짜', '금액', '내역', '카드사', '소유자']];
+      let total = 0;
+      for (const r of rows) {
+        total += Number(r.amount || 0);
+        aoa.push([
+          `${Number(r.spent_at.slice(5, 7))}/${Number(r.spent_at.slice(8, 10))}`,
+          r.amount,
+          r.memo || '',
+          r.card || '',
+          CARD_OWNERS[r.owner].label,
+        ]);
+      }
+      aoa.push(['합계', total, `${rows.length}건`, '', '']);
+      const ws = XLSX.utils.aoa_to_sheet(aoa);
+      ws['!cols'] = [{ wch: 9 }, { wch: 12 }, { wch: 32 }, { wch: 16 }, { wch: 8 }];
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, '카드정산내역');
+
+      const sumAoa = [['정산월', cstate.ym], ['건수', rows.length], ['합계(원)', total], [], ['소유자', '건수', '합계(원)']];
+      for (const key of ['husband', 'wife']) {
+        const rs = rows.filter(r => r.owner === key);
+        sumAoa.push([CARD_OWNERS[key].label, rs.length, rs.reduce((s, r) => s + Number(r.amount || 0), 0)]);
+      }
+      sumAoa.push([], ['카드사', '건수', '합계(원)']);
+      for (const c of cardTotalsOf(rows)) sumAoa.push([c.card, c.count, c.sum]);
+      const ws2 = XLSX.utils.aoa_to_sheet(sumAoa);
+      ws2['!cols'] = [{ wch: 20 }, { wch: 10 }, { wch: 14 }];
+      XLSX.utils.book_append_sheet(wb, ws2, '카드사별 요약');
+
+      const tag = cstate.ownerFilter === 'all' ? '' : `_${CARD_OWNERS[cstate.ownerFilter].label}`;
+      XLSX.writeFile(wb, `카드정산_${cstate.ym}${tag}.xlsx`);
+      toast(`${rows.length}건 엑셀로 저장했어요`);
+    } catch (e) {
+      console.error(e);
+      toast('엑셀 도구를 못 불러와 CSV로 저장할게요', true);
+      exportCardsCsv();
+    } finally {
+      btn.disabled = false;
+      btn.textContent = oldText;
+    }
+  }
+
+  $('#cardExportCsv').addEventListener('click', exportCardsCsv);
+  $('#cardExportXlsx').addEventListener('click', exportCardsXlsx);
+
+  /* =========================================================
+     9.7) 화면 전환 (일일 가계부 ↔ 카드정산)
+     ========================================================= */
+  function setTab(tab, keepScroll) {
+    const t = tab === 'cards' ? 'cards' : 'daily';
+    state.tab = t;
+    $('#viewDaily').hidden = t !== 'daily';
+    $('#viewCards').hidden = t !== 'cards';
+    $$('#tabbar button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
+    const fabLabel = $('#fabLabel');
+    if (fabLabel) fabLabel.textContent = t === 'daily' ? '기록' : '카드';
+    $('#csvBtn').textContent = t === 'daily' ? 'CSV 저장' : '카드 CSV';
+    store.set(LS_TAB, t);
+    if (!keepScroll) window.scrollTo(0, 0);
+    if (t === 'cards') loadCards();
+  }
+
+  $('#tabbar').addEventListener('click', (ev) => {
+    const b = ev.target.closest('button[data-tab]');
+    if (!b) return;
+    if (b.dataset.tab === state.tab) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    setTab(b.dataset.tab);
   });
 
   /* =========================================================

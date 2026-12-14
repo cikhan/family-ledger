@@ -222,6 +222,215 @@ grant execute on function public.ledger_update(text, uuid, date, text, text, tex
 grant execute on function public.ledger_delete(text, uuid)                           to anon;
 grant execute on function public.set_family_pin(text, text)                          to anon;
 
+-- ============================================================
+--  월말 카드정산 (부부 통합) — 카드사 결제예정내역
+--  · bill_ym : 정산 기준월 (예: '2026-12'). 12월 청구서 안에 11월 이용분도 들어갑니다.
+--  · spent_at: 실제 이용일.  · owner: husband(남편) / wife(아내)
+--  · batch   : 엑셀 업로드 묶음 번호(방금 올린 내역 되돌리기에 쓰입니다)
+-- ============================================================
+create table if not exists public.card_entries (
+  id         uuid        primary key default gen_random_uuid(),
+  bill_ym    text        not null check (bill_ym ~ '^[0-9]{4}-[0-9]{2}$'),
+  spent_at   date        not null,
+  amount     integer     not null check (amount <> 0),
+  memo       text        not null default '',
+  card       text        not null default '',
+  owner      text        not null check (owner in ('husband', 'wife')),
+  batch      uuid,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists card_entries_bill_ym_idx
+  on public.card_entries (bill_ym, spent_at desc, created_at desc);
+
+alter table public.card_entries enable row level security;
+revoke all on public.card_entries from anon, authenticated;
+
+-- 목록(정산월)
+create or replace function public.card_list(p_pin text, p_bill_ym text)
+returns setof public.card_entries
+language plpgsql
+stable
+security definer
+set search_path = public, pg_catalog
+as $$
+begin
+  if not public._fl_pin_ok(p_pin) then
+    raise exception 'PIN이 맞지 않습니다.' using errcode = '28000';
+  end if;
+
+  return query
+    select *
+    from public.card_entries c
+    where c.bill_ym = p_bill_ym
+    order by c.spent_at desc, c.created_at desc;
+end;
+$$;
+
+-- 한 건 추가
+create or replace function public.card_add(
+  p_pin      text,
+  p_bill_ym  text,
+  p_spent_at date,
+  p_amount   integer,
+  p_memo     text default '',
+  p_card     text default '',
+  p_owner    text default 'husband',
+  p_batch    uuid default null
+)
+returns public.card_entries
+language plpgsql
+security definer
+set search_path = public, pg_catalog
+as $$
+declare
+  v_row public.card_entries;
+begin
+  if not public._fl_pin_ok(p_pin) then
+    raise exception 'PIN이 맞지 않습니다.' using errcode = '28000';
+  end if;
+
+  insert into public.card_entries (bill_ym, spent_at, amount, memo, card, owner, batch)
+  values (p_bill_ym, p_spent_at, p_amount, coalesce(p_memo, ''), coalesce(p_card, ''), p_owner, p_batch)
+  returning * into v_row;
+
+  return v_row;
+end;
+$$;
+
+-- 여러 건 한 번에 (엑셀·CSV 업로드)
+create or replace function public.card_add_many(p_pin text, p_items jsonb)
+returns integer
+language plpgsql
+security definer
+set search_path = public, pg_catalog
+as $$
+declare
+  v_n integer := 0;
+begin
+  if not public._fl_pin_ok(p_pin) then
+    raise exception 'PIN이 맞지 않습니다.' using errcode = '28000';
+  end if;
+
+  if jsonb_typeof(coalesce(p_items, '[]'::jsonb)) <> 'array' then
+    raise exception '내역 목록 형식이 올바르지 않습니다.' using errcode = '22023';
+  end if;
+
+  if jsonb_array_length(coalesce(p_items, '[]'::jsonb)) > 3000 then
+    raise exception '한 번에 3000건까지만 저장할 수 있습니다.' using errcode = '22023';
+  end if;
+
+  with src as (
+    select (i->>'bill_ym')                 as bill_ym,
+           nullif(i->>'spent_at', '')::date as spent_at,
+           nullif(i->>'amount', '')::integer as amount,
+           coalesce(i->>'memo', '')         as memo,
+           coalesce(i->>'card', '')         as card,
+           coalesce(i->>'owner', 'husband') as owner,
+           nullif(i->>'batch', '')::uuid     as batch
+    from jsonb_array_elements(coalesce(p_items, '[]'::jsonb)) as i
+  ), ins as (
+    insert into public.card_entries (bill_ym, spent_at, amount, memo, card, owner, batch)
+    select bill_ym, spent_at, amount, memo, card, owner, batch
+    from src
+    where spent_at is not null
+      and amount is not null
+      and bill_ym ~ '^[0-9]{4}-[0-9]{2}$'
+      and owner in ('husband', 'wife')
+    returning 1
+  )
+  select count(*) into v_n from ins;
+
+  return v_n;
+end;
+$$;
+
+-- 수정
+create or replace function public.card_update(
+  p_pin      text,
+  p_id       uuid,
+  p_bill_ym  text,
+  p_spent_at date,
+  p_amount   integer,
+  p_memo     text default '',
+  p_card     text default '',
+  p_owner    text default 'husband'
+)
+returns public.card_entries
+language plpgsql
+security definer
+set search_path = public, pg_catalog
+as $$
+declare
+  v_row public.card_entries;
+begin
+  if not public._fl_pin_ok(p_pin) then
+    raise exception 'PIN이 맞지 않습니다.' using errcode = '28000';
+  end if;
+
+  update public.card_entries
+     set bill_ym  = p_bill_ym,
+         spent_at = p_spent_at,
+         amount   = p_amount,
+         memo     = coalesce(p_memo, ''),
+         card     = coalesce(p_card, ''),
+         owner    = p_owner
+   where id = p_id
+  returning * into v_row;
+
+  if v_row.id is null then
+    raise exception '카드 내역을 찾을 수 없습니다.' using errcode = 'P0002';
+  end if;
+
+  return v_row;
+end;
+$$;
+
+-- 한 건 삭제
+create or replace function public.card_delete(p_pin text, p_id uuid)
+returns boolean
+language plpgsql
+security definer
+set search_path = public, pg_catalog
+as $$
+begin
+  if not public._fl_pin_ok(p_pin) then
+    raise exception 'PIN이 맞지 않습니다.' using errcode = '28000';
+  end if;
+
+  delete from public.card_entries where id = p_id;
+  return found;
+end;
+$$;
+
+-- 업로드 묶음 되돌리기
+create or replace function public.card_delete_batch(p_pin text, p_batch uuid)
+returns integer
+language plpgsql
+security definer
+set search_path = public, pg_catalog
+as $$
+declare
+  v_n integer := 0;
+begin
+  if not public._fl_pin_ok(p_pin) then
+    raise exception 'PIN이 맞지 않습니다.' using errcode = '28000';
+  end if;
+
+  delete from public.card_entries where batch = p_batch;
+  get diagnostics v_n = row_count;
+  return v_n;
+end;
+$$;
+
+grant execute on function public.card_list(text, text)                                          to anon;
+grant execute on function public.card_add(text, text, date, integer, text, text, text, uuid)     to anon;
+grant execute on function public.card_add_many(text, jsonb)                                     to anon;
+grant execute on function public.card_update(text, uuid, text, date, integer, text, text, text) to anon;
+grant execute on function public.card_delete(text, uuid)                                        to anon;
+grant execute on function public.card_delete_batch(text, uuid)                                  to anon;
+
 -- 확인용 (선택):
 -- select public.verify_family_pin('1234');  -- true 가 나오면 정상
 -- select count(*) from public.ledger_entries;
+-- select count(*), sum(amount) from public.card_entries where bill_ym = '2026-12';
