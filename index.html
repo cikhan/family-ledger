@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>우리집 가계부</title>
-<meta name="description" content="창일·와이프가 함께 쓰는 모바일 가계부 — 내 용돈·와이프 용돈·생활비를 바로 기록하고 합계를 확인하세요.">
+<meta name="description" content="창일·애화가 함께 쓰는 모바일 가계부 — 창일용돈·애화용돈·생활비를 바로 기록하고 합계를 확인하세요.">
 <meta name="theme-color" content="#0e7a6b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -547,7 +547,7 @@ input[type="date"].text-input{min-height:46px;font-variant-numeric:tabular-nums}
       </span>
       <div class="brand-text">
         <strong>우리집 가계부</strong>
-        <span class="brand-sub">창일 · 와이프</span>
+        <span class="brand-sub">창일 · 애화</span>
       </div>
     </div>
     <div class="top-actions">
@@ -581,13 +581,13 @@ input[type="date"].text-input{min-height:46px;font-variant-numeric:tabular-nums}
 
         <div class="cards">
           <div class="card" style="--c:#2f6fed">
-            <div class="card-head"><span class="card-dot"></span><span class="card-name">내 용돈</span></div>
+            <div class="card-head"><span class="card-dot"></span><span class="card-name">창일용돈</span></div>
             <p class="card-amount num" id="sum-my">0<span class="won">원</span></p>
             <p class="card-sub" id="sub-my">0건 · 0%</p>
             <div class="card-bar"><i id="bar-my"></i></div>
           </div>
           <div class="card" style="--c:#d6427c">
-            <div class="card-head"><span class="card-dot"></span><span class="card-name">와이프 용돈</span></div>
+            <div class="card-head"><span class="card-dot"></span><span class="card-name">애화용돈</span></div>
             <p class="card-amount num" id="sum-wife">0<span class="won">원</span></p>
             <p class="card-sub" id="sub-wife">0건 · 0%</p>
             <div class="card-bar"><i id="bar-wife"></i></div>
@@ -605,14 +605,14 @@ input[type="date"].text-input{min-height:46px;font-variant-numeric:tabular-nums}
         <div class="filters">
           <div class="chips" id="catFilter" role="group" aria-label="구분 필터">
             <button type="button" class="chip" data-cat="all" aria-pressed="true">전체</button>
-            <button type="button" class="chip" data-cat="my" aria-pressed="false">내 용돈</button>
-            <button type="button" class="chip" data-cat="wife" aria-pressed="false">와이프 용돈</button>
+            <button type="button" class="chip" data-cat="my" aria-pressed="false">창일용돈</button>
+            <button type="button" class="chip" data-cat="wife" aria-pressed="false">애화용돈</button>
             <button type="button" class="chip" data-cat="living" aria-pressed="false">생활비</button>
           </div>
           <div class="chips sub" id="whoFilter" role="group" aria-label="작성자 필터">
             <button type="button" class="chip" data-who="all" aria-pressed="true">작성자 전체</button>
             <button type="button" class="chip" data-who="changil" aria-pressed="false">창일</button>
-            <button type="button" class="chip" data-who="wife" aria-pressed="false">와이프</button>
+            <button type="button" class="chip" data-who="wife" aria-pressed="false">애화</button>
           </div>
         </div>
 
@@ -643,13 +643,13 @@ input[type="date"].text-input{min-height:46px;font-variant-numeric:tabular-nums}
 
           <div class="cards two">
             <div class="card" style="--c:#2f6fed">
-              <div class="card-head"><span class="card-dot"></span><span class="card-name">남편</span></div>
+              <div class="card-head"><span class="card-dot"></span><span class="card-name">창일</span></div>
               <p class="card-amount num" id="csum-husband">0<span class="won">원</span></p>
               <p class="card-sub" id="csub-husband">0건 · 0%</p>
               <div class="card-bar"><i id="cbar-husband"></i></div>
             </div>
             <div class="card" style="--c:#d6427c">
-              <div class="card-head"><span class="card-dot"></span><span class="card-name">아내</span></div>
+              <div class="card-head"><span class="card-dot"></span><span class="card-name">애화</span></div>
               <p class="card-amount num" id="csum-wife">0<span class="won">원</span></p>
               <p class="card-sub" id="csub-wife">0건 · 0%</p>
               <div class="card-bar"><i id="cbar-wife"></i></div>
@@ -666,8 +666,8 @@ input[type="date"].text-input{min-height:46px;font-variant-numeric:tabular-nums}
           <div class="panel">
             <div class="panel-head"><h2>카드 내역 올리기</h2><span>엑셀 · CSV</span></div>
             <div class="chips pick owner-pick" id="uploadOwnerPick" role="radiogroup" aria-label="올리는 사람">
-              <input type="radio" name="uploadOwner" id="uo-husband" value="husband" checked><label for="uo-husband" style="--c:#2f6fed;--cs:#e9f0ff"><span class="c-dot"></span>남편</label>
-              <input type="radio" name="uploadOwner" id="uo-wife" value="wife"><label for="uo-wife" style="--c:#d6427c;--cs:#fdebf2"><span class="c-dot"></span>아내</label>
+              <input type="radio" name="uploadOwner" id="uo-husband" value="husband" checked><label for="uo-husband" style="--c:#2f6fed;--cs:#e9f0ff"><span class="c-dot"></span>창일</label>
+              <input type="radio" name="uploadOwner" id="uo-wife" value="wife"><label for="uo-wife" style="--c:#d6427c;--cs:#fdebf2"><span class="c-dot"></span>애화</label>
             </div>
             <div class="imp-actions">
               <button type="button" class="primary-btn" id="cardUploadBtn">엑셀·CSV 올리기</button>
@@ -683,8 +683,8 @@ input[type="date"].text-input{min-height:46px;font-variant-numeric:tabular-nums}
             <div class="search-row">
               <div class="chips sub" id="cardOwnerFilter" role="group" aria-label="소유자 필터">
                 <button type="button" class="chip" data-owner="all" aria-pressed="true">전체</button>
-                <button type="button" class="chip" data-owner="husband" aria-pressed="false">남편</button>
-                <button type="button" class="chip" data-owner="wife" aria-pressed="false">아내</button>
+                <button type="button" class="chip" data-owner="husband" aria-pressed="false">창일</button>
+                <button type="button" class="chip" data-owner="wife" aria-pressed="false">애화</button>
               </div>
               <select id="cardCardFilter" class="select" aria-label="카드사 필터"><option value="all">카드 전체</option></select>
             </div>
@@ -734,8 +734,8 @@ input[type="date"].text-input{min-height:46px;font-variant-numeric:tabular-nums}
       <fieldset class="field">
         <legend>구분</legend>
         <div class="chips pick">
-          <input type="radio" name="category" id="cat-my" value="my"><label for="cat-my" style="--c:#2f6fed;--cs:#e9f0ff"><span class="c-dot"></span>내 용돈</label>
-          <input type="radio" name="category" id="cat-wife" value="wife"><label for="cat-wife" style="--c:#d6427c;--cs:#fdebf2"><span class="c-dot"></span>와이프 용돈</label>
+          <input type="radio" name="category" id="cat-my" value="my"><label for="cat-my" style="--c:#2f6fed;--cs:#e9f0ff"><span class="c-dot"></span>창일용돈</label>
+          <input type="radio" name="category" id="cat-wife" value="wife"><label for="cat-wife" style="--c:#d6427c;--cs:#fdebf2"><span class="c-dot"></span>애화용돈</label>
           <input type="radio" name="category" id="cat-living" value="living"><label for="cat-living" style="--c:#b7791f;--cs:#fdf3e2"><span class="c-dot"></span>생활비</label>
         </div>
       </fieldset>
@@ -752,7 +752,7 @@ input[type="date"].text-input{min-height:46px;font-variant-numeric:tabular-nums}
           <legend>작성자</legend>
           <div class="seg">
             <input type="radio" name="spender" id="who-changil" value="changil"><label for="who-changil">창일</label>
-            <input type="radio" name="spender" id="who-wife" value="wife"><label for="who-wife">와이프</label>
+            <input type="radio" name="spender" id="who-wife" value="wife"><label for="who-wife">애화</label>
           </div>
         </fieldset>
       </div>
@@ -811,7 +811,7 @@ input[type="date"].text-input{min-height:46px;font-variant-numeric:tabular-nums}
     </details>
 
     <button type="button" class="danger-btn wide" id="logoutBtn">로그아웃 (PIN 다시 입력)</button>
-    <p class="fineprint">우리집 가계부 · 창일 · 와이프<br>기록은 가족 PIN을 아는 사람만 볼 수 있어요. PIN은 가족끼리만 공유해 주세요.</p>
+    <p class="fineprint">우리집 가계부 · 창일 · 애화<br>기록은 가족 PIN을 아는 사람만 볼 수 있어요. PIN은 가족끼리만 공유해 주세요.</p>
   </div>
 </section>
 
@@ -851,8 +851,8 @@ input[type="date"].text-input{min-height:46px;font-variant-numeric:tabular-nums}
       <fieldset class="field">
         <legend>누구 카드</legend>
         <div class="chips pick">
-          <input type="radio" name="cardOwner" id="co-husband" value="husband"><label for="co-husband" style="--c:#2f6fed;--cs:#e9f0ff"><span class="c-dot"></span>남편</label>
-          <input type="radio" name="cardOwner" id="co-wife" value="wife"><label for="co-wife" style="--c:#d6427c;--cs:#fdebf2"><span class="c-dot"></span>아내</label>
+          <input type="radio" name="cardOwner" id="co-husband" value="husband"><label for="co-husband" style="--c:#2f6fed;--cs:#e9f0ff"><span class="c-dot"></span>창일</label>
+          <input type="radio" name="cardOwner" id="co-wife" value="wife"><label for="co-wife" style="--c:#d6427c;--cs:#fdebf2"><span class="c-dot"></span>애화</label>
         </div>
       </fieldset>
 
@@ -897,12 +897,12 @@ input[type="date"].text-input{min-height:46px;font-variant-numeric:tabular-nums}
   const LIVE = !!(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_PUBLISHABLE_KEY);
 
   const CATS = {
-    my:     { label: '내 용돈',     color: '#2f6fed', soft: '#e9f0ff' },
-    wife:   { label: '와이프 용돈', color: '#d6427c', soft: '#fdebf2' },
+    my:     { label: '창일용돈',   color: '#2f6fed', soft: '#e9f0ff' },
+    wife:   { label: '애화용돈',   color: '#d6427c', soft: '#fdebf2' },
     living: { label: '생활비',      color: '#b7791f', soft: '#fdf3e2' },
   };
   const PAYMENTS = { card: '카드', cash: '현금·이체' };
-  const SPENDERS = { changil: '창일', wife: '와이프' };
+  const SPENDERS = { changil: '창일', wife: '애화' };
   const WEEKDAYS = ['일','월','화','수','목','금','토'];
 
   const DEFAULT_PIN = '1234';
@@ -1348,7 +1348,7 @@ input[type="date"].text-input{min-height:46px;font-variant-numeric:tabular-nums}
     const counts = { all: entries.length, my: by.my.count, wife: by.wife.count, living: by.living.count };
     $$('#catFilter .chip').forEach(chip => {
       const c = counts[chip.dataset.cat] || 0;
-      const base = { all: '전체', my: '내 용돈', wife: '와이프 용돈', living: '생활비' }[chip.dataset.cat];
+      const base = { all: '전체', my: '창일용돈', wife: '애화용돈', living: '생활비' }[chip.dataset.cat];
       chip.innerHTML = c > 0 ? `${base}<span class="n">${c}</span>` : base;
     });
   }
@@ -1729,8 +1729,8 @@ input[type="date"].text-input{min-height:46px;font-variant-numeric:tabular-nums}
      9.5) 월말 카드정산 — 부부 통합
      ========================================================= */
   const CARD_OWNERS = {
-    husband: { label: '남편', color: '#2f6fed', soft: '#e9f0ff' },
-    wife:    { label: '아내', color: '#d6427c', soft: '#fdebf2' },
+    husband: { label: '창일', color: '#2f6fed', soft: '#e9f0ff' },
+    wife:    { label: '애화', color: '#d6427c', soft: '#fdebf2' },
   };
   const SUGGEST_CARDS = ['삼성카드','신한카드','현대카드','현대코스트코','현대카드하이패스','롯데카드','KB카드','우리카드','하나카드','BC카드','NH카드'];
   const LS_CARDS = 'fl.cards.v1';
@@ -2415,7 +2415,7 @@ input[type="date"].text-input{min-height:46px;font-variant-numeric:tabular-nums}
       let owner;
       if (map.owner !== undefined && row[map.owner] != null) {
         const t = String(row[map.owner]).trim();
-        if (/아내|와이프|부인|wife|엄마/i.test(t)) owner = 'wife';
+        if (/애화|아내|와이프|부인|wife|엄마/i.test(t)) owner = 'wife';
         else if (/남편|창일|husband|아빠/i.test(t)) owner = 'husband';
       }
       items.push({ spent_at, amount, memo, card, owner });
