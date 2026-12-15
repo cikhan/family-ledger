@@ -233,7 +233,7 @@ h1,h2,h3,p{margin:0}
   letter-spacing:.2em;text-transform:uppercase;margin-top:15px;
 }
 .hero-total{
-  font-family:var(--serif);font-size:clamp(31px,9.2vw,41px);font-weight:700;
+  font-family:var(--serif);font-size:clamp(33px,9.8vw,43px);font-weight:700;
   letter-spacing:-.03em;line-height:1.1;margin-top:5px;
   font-variant-numeric:tabular-nums;
 }
@@ -259,17 +259,17 @@ h1,h2,h3,p{margin:0}
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em;
 }
 .card-amount{
-  font-family:var(--mono);font-size:clamp(13px,3.9vw,16px);font-weight:700;
+  font-family:var(--mono);font-size:clamp(13.5px,4vw,16.5px);font-weight:700;
   letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px;
 }
 .card-amount .won{font-size:.7em;font-weight:400;color:var(--ink-soft);margin-left:1px}
 .card-sub{
-  font-family:var(--mono);font-size:9.5px;color:var(--ink-soft);
+  font-family:var(--mono);font-size:10px;color:var(--ink-soft);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;
 }
 .card-bar{
-  height:4px;border-radius:0;background:var(--paper-3);overflow:hidden;
-  margin:7px -9px -8px;order:9;
+  height:3px;border-radius:0;background:transparent;overflow:hidden;
+  margin-top:7px;order:9;
 }
 .card-bar>i{display:block;height:100%;background:var(--c);width:0;transition:width .45s cubic-bezier(.2,.7,.3,1)}
 
@@ -325,7 +325,7 @@ h1,h2,h3,p{margin:0}
 .entry-main{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
 .entry-top{display:flex;align-items:center;gap:5px;min-width:0}
 .entry-cat{
-  font-size:9.5px;font-weight:700;color:var(--c);background:var(--cs);
+  font-size:10px;font-weight:700;color:var(--c);background:var(--cs);
   border-radius:1px;padding:1px 5px;flex:none;letter-spacing:.01em;
 }
 .entry-memo{
@@ -333,7 +333,7 @@ h1,h2,h3,p{margin:0}
   text-overflow:ellipsis;letter-spacing:-.01em;color:var(--ink);
 }
 .entry-memo.empty{color:var(--ink-faint);font-weight:400}
-.entry-sub{font-family:var(--mono);font-size:9.5px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0}
+.entry-sub{font-family:var(--mono);font-size:10px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0}
 .entry-amt{font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums;flex:none}
 .entry-amt .won{font-size:.74em;color:var(--ink-soft);font-weight:400;margin-left:1px}
 .entry-price{display:flex;flex-direction:column;align-items:flex-end;flex:none}
@@ -627,6 +627,17 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
 .pv-more{color:var(--ink-soft);justify-content:center;font-size:11px;letter-spacing:.02em}
 .sheet-month{font-family:var(--mono);font-size:10.5px;color:var(--ink-soft);padding:0 2px;letter-spacing:.04em}
 
+/* 지면 하단 콜로폰 */
+.colophon{
+  margin-top:38px;padding-top:13px;border-top:3px double var(--rule);
+  text-align:center;color:var(--ink-soft);
+}
+.colophon-mark{
+  font-family:var(--serif);font-size:12.5px;font-weight:700;
+  letter-spacing:.2em;color:var(--ink);
+}
+.colophon p{font-size:10.5px;letter-spacing:.05em;margin-top:5px}
+
 @media (min-width:900px){
   .page{padding-bottom:calc(96px + var(--safe-b))}
   .fab{bottom:18px}
@@ -847,6 +858,11 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
         </section>
       </div>
     </section>
+
+    <footer class="colophon">
+      <p class="colophon-mark">우리집 가계부</p>
+      <p>창일 · 애화가 함께 적는 이달의 살림</p>
+    </footer>
   </main>
 
   <button type="button" class="fab" id="fab"><span class="plus">＋</span><span id="fabLabel">기록</span></button>
