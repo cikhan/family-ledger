@@ -56,7 +56,8 @@
 html,body{margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{
-  background:var(--paper);
+  background-color:var(--paper);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
   color:var(--ink);
   font-family:var(--sans);
   font-size:15.5px;
@@ -71,6 +72,7 @@ h1,h2,h3,p{margin:0}
 [hidden]{display:none !important}
 .num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;letter-spacing:-.02em}
 ::selection{background:#DCE6DA;color:var(--ink)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 
 /* ---------- splash ---------- */
 .splash{
@@ -113,7 +115,7 @@ h1,h2,h3,p{margin:0}
 }
 .lock .lock-sub{
   color:var(--ink-soft);font-size:11.5px;margin-top:8px;letter-spacing:.06em;
-  padding-bottom:16px;border-bottom:3px double var(--rule);width:100%;
+  padding-bottom:15px;border-bottom:1px solid var(--rule);width:100%;
 }
 .pin-dots{display:flex;gap:10px;justify-content:center;margin:22px 0 4px;height:14px}
 .pin-dot{
@@ -161,11 +163,11 @@ h1,h2,h3,p{margin:0}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .brand-text{display:flex;flex-direction:column;line-height:1.2;min-width:0}
 .brand-text strong{
-  font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:-.02em;
+  font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:-.025em;
   white-space:nowrap;
 }
 .brand-sub{
-  font-family:var(--mono);font-size:9px;color:var(--ink-soft);
+  font-family:var(--mono);font-size:9.5px;color:var(--ink-soft);
   letter-spacing:.14em;text-transform:uppercase;margin-top:3px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
@@ -216,7 +218,9 @@ h1,h2,h3,p{margin:0}
 }
 .hero-top{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding-bottom:11px;border-bottom:1px solid var(--rule-soft);
+  margin:-15px -16px 0;padding:9px 13px;
+  background:var(--paper-2);border-bottom:1px solid var(--rule);
+  border-radius:2px 2px 0 0;
 }
 .month-btn{
   width:28px;height:28px;border-radius:var(--r);border:1px solid var(--rule);
@@ -230,12 +234,13 @@ h1,h2,h3,p{margin:0}
   letter-spacing:.2em;text-transform:uppercase;margin-top:15px;
 }
 .hero-total{
-  font-family:var(--mono);font-size:clamp(30px,9vw,40px);font-weight:700;
-  letter-spacing:-.045em;line-height:1.08;margin-top:4px;
+  font-family:var(--serif);font-size:clamp(33px,9.8vw,43px);font-weight:700;
+  letter-spacing:-.03em;line-height:1.1;margin-top:5px;
+  font-variant-numeric:tabular-nums;
 }
 .hero-total .won{
-  font-family:var(--serif);font-size:.4em;font-weight:700;margin-left:5px;
-  color:var(--ink-soft);letter-spacing:0;
+  font-family:var(--sans);font-size:.36em;font-weight:700;margin-left:5px;
+  color:var(--ink-soft);letter-spacing:.02em;
 }
 .hero-meta{
   font-size:11px;color:var(--ink-soft);margin-top:7px;letter-spacing:.01em;
@@ -255,15 +260,18 @@ h1,h2,h3,p{margin:0}
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em;
 }
 .card-amount{
-  font-family:var(--mono);font-size:clamp(13px,3.9vw,16px);font-weight:700;
+  font-family:var(--mono);font-size:clamp(13.5px,4vw,16.5px);font-weight:700;
   letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px;
 }
 .card-amount .won{font-size:.7em;font-weight:400;color:var(--ink-soft);margin-left:1px}
 .card-sub{
-  font-family:var(--mono);font-size:9.5px;color:var(--ink-soft);
+  font-family:var(--mono);font-size:10px;color:var(--ink-soft);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;
 }
-.card-bar{height:3px;border-radius:0;background:var(--paper-3);overflow:hidden;margin-top:6px}
+.card-bar{
+  height:3px;border-radius:0;background:transparent;overflow:hidden;
+  margin-top:7px;order:9;
+}
 .card-bar>i{display:block;height:100%;background:var(--c);width:0;transition:width .45s cubic-bezier(.2,.7,.3,1)}
 
 /* 필터 */
@@ -286,7 +294,7 @@ h1,h2,h3,p{margin:0}
   display:flex;align-items:baseline;justify-content:space-between;gap:10px;
   padding:0 2px 6px;border-bottom:2px solid var(--rule);
 }
-.list-head h2{font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:-.01em}
+.list-head h2{font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:-.01em}
 .list-head span{font-family:var(--mono);font-size:10.5px;color:var(--ink-soft)}
 .list{
   list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0;
@@ -318,15 +326,15 @@ h1,h2,h3,p{margin:0}
 .entry-main{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
 .entry-top{display:flex;align-items:center;gap:5px;min-width:0}
 .entry-cat{
-  font-size:9.5px;font-weight:700;color:var(--c);background:var(--cs);
+  font-size:10px;font-weight:700;color:var(--c);background:var(--cs);
   border-radius:1px;padding:1px 5px;flex:none;letter-spacing:.01em;
 }
 .entry-memo{
-  font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;
+  font-size:14.5px;font-weight:500;white-space:nowrap;overflow:hidden;
   text-overflow:ellipsis;letter-spacing:-.01em;color:var(--ink);
 }
 .entry-memo.empty{color:var(--ink-faint);font-weight:400}
-.entry-sub{font-family:var(--mono);font-size:9.5px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0}
+.entry-sub{font-family:var(--mono);font-size:10px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0}
 .entry-amt{font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums;flex:none}
 .entry-amt .won{font-size:.74em;color:var(--ink-soft);font-weight:400;margin-left:1px}
 .entry-price{display:flex;flex-direction:column;align-items:flex-end;flex:none}
@@ -502,10 +510,12 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
 
 /* 데스크톱 */
 @media (min-width:900px){
-  .page{padding-top:24px}
+  .page{display:flex;flex-direction:column;min-height:100vh;padding-top:24px}
+  .colophon{margin-top:auto}
   .main-grid{display:grid;grid-template-columns:390px minmax(0,1fr);gap:30px;align-items:start}
   .summary{position:sticky;top:86px;display:flex;flex-direction:column;gap:10px}
   .hero{padding:17px 18px 18px}
+  .hero-top{margin:-17px -18px 0;padding:9px 16px}
   .hero-total{font-size:38px}
   .cards{gap:8px}
   .card{padding:10px 10px 9px}
@@ -620,6 +630,17 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
 .pv-more{color:var(--ink-soft);justify-content:center;font-size:11px;letter-spacing:.02em}
 .sheet-month{font-family:var(--mono);font-size:10.5px;color:var(--ink-soft);padding:0 2px;letter-spacing:.04em}
 
+/* 지면 하단 콜로폰 */
+.colophon{
+  margin-top:38px;padding-top:13px;border-top:3px double var(--rule);
+  text-align:center;color:var(--ink-soft);
+}
+.colophon-mark{
+  font-family:var(--serif);font-size:12.5px;font-weight:700;
+  letter-spacing:.2em;color:var(--ink);
+}
+.colophon p{font-size:10.5px;letter-spacing:.05em;margin-top:5px}
+
 @media (min-width:900px){
   .page{padding-bottom:calc(96px + var(--safe-b))}
   .fab{bottom:18px}
@@ -627,7 +648,7 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
   .tabbar{
     left:50%;right:auto;transform:translateX(-50%);bottom:16px;width:352px;
     padding:5px 6px;border:1px solid var(--rule);border-radius:var(--r);
-    box-shadow:3px 3px 0 var(--ink);
+    box-shadow:2px 2px 0 var(--ink);
   }
   .cfilters{flex-direction:row;align-items:center}
   .cfilters>.text-input{max-width:260px}
@@ -840,6 +861,11 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
         </section>
       </div>
     </section>
+
+    <footer class="colophon">
+      <p class="colophon-mark">우리집 가계부</p>
+      <p>창일 · 애화가 함께 적는 이달의 살림</p>
+    </footer>
   </main>
 
   <button type="button" class="fab" id="fab"><span class="plus">＋</span><span id="fabLabel">기록</span></button>
