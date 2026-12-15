@@ -1988,6 +1988,7 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
   }
 
   deleteBtn.addEventListener('click', async () => {
+    document.documentElement.dataset.dbg = 'hit editing=' + state.editing + ' armed=' + state.deleteArmed;
     if (!state.editing) return;
     if (!state.deleteArmed) {
       state.deleteArmed = true;
@@ -2009,6 +2010,7 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
       await loadMonth(true);
       toast('삭제했어요');
     } catch (e) {
+      document.documentElement.dataset.dbg2 = 'err ' + (e && e.message ? e.message : String(e));
       console.error(e);
       toast('삭제에 실패했어요.', true);
     } finally {
