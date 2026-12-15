@@ -568,7 +568,7 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
   background:var(--paper-2);border-bottom:1px solid var(--rule);
 }
 .cal-dow span{
-  text-align:center;padding:6px 0;font-size:10px;font-weight:700;
+  text-align:center;padding:6px 0;font-size:10.5px;font-weight:700;
   letter-spacing:.06em;color:var(--ink-soft);
 }
 .cal-dow span.sun{color:var(--brick)}
@@ -601,6 +601,20 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
   border-top:1px solid var(--rule-soft);background:var(--card);letter-spacing:.01em;
 }
 .cal-hint b{color:var(--ink-soft);font-weight:700}
+
+/* 수정/삭제 확인 줄 */
+.confirm-row{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  border-top:1px solid var(--rule-soft);background:#F7EDE8;
+  padding:9px 0;margin:0 12px;font-size:11.5px;color:var(--brick);font-weight:700;
+}
+.confirm-row span{flex:1;min-width:120px;letter-spacing:.01em}
+.confirm-yes,.confirm-no{
+  flex:none;border:1px solid var(--rule);border-radius:var(--r);
+  padding:6px 12px;font-size:11.5px;font-weight:700;background:transparent;color:var(--ink);
+}
+.confirm-yes{background:var(--brick);border-color:var(--rule);color:#FBEFEA}
+.confirm-no:active,.confirm-yes:active{transform:translate(1px,1px)}
 
 /* 그날 내역 패널 */
 .day-panel{
@@ -950,6 +964,11 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
               <input id="fDate" class="text-input" type="date">
             </div>
 
+            <div class="confirm-row" id="confirmRow" hidden>
+              <span>이 내역을 지울까요?</span>
+              <button type="button" class="confirm-yes" id="confirmDel">삭제</button>
+              <button type="button" class="confirm-no" id="confirmCancel">취소</button>
+            </div>
             <div class="sheet-foot">
               <button type="button" class="danger-btn" id="deleteBtn" hidden>삭제</button>
               <button type="submit" class="primary-btn" id="saveBtn">저장</button>
@@ -1735,7 +1754,7 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
         <li class="empty">
           <span class="emo"></span>
           <strong>${state.entries.length ? '이 날은 기록이 없어요' : '이번 달 기록이 아직 없어요'}</strong>
-          <span>위 <b>＋ 이 날 지출 기록하기</b>를 눌러 적어 보세요.</span>
+          <span>${form.hidden ? '위 <b>＋ 이 날 지출 기록하기</b>를 눌러 적어 보세요.' : '위 폼에 적고 <b>저장</b>을 눌러 주세요.'}</span>
         </li>`;
       return;
     }
@@ -1870,6 +1889,7 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
   function openEntryForm(entry, dateIso) {
     state.editing = entry ? entry.id : null;
     state.deleteArmed = false;
+    $('#confirmRow').hidden = true;
     deleteBtn.hidden = !entry;
     deleteBtn.classList.remove('armed');
     deleteBtn.textContent = '삭제';
@@ -1893,7 +1913,8 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
     }
     form.hidden = false;
     $('#addRow').hidden = true;
-    form.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    const top = form.getBoundingClientRect().top + window.scrollY - 74;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     setTimeout(() => amountInput.focus({ preventScroll: true }), 120);
   }
 
@@ -1902,6 +1923,7 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
     $('#addRow').hidden = false;
     state.editing = null;
     state.deleteArmed = false;
+    $('#confirmRow').hidden = true;
     deleteBtn.hidden = true;
     deleteBtn.classList.remove('armed');
     deleteBtn.textContent = '삭제';
@@ -1987,35 +2009,30 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
     );
   }
 
-  deleteBtn.addEventListener('click', async () => {
-    document.documentElement.dataset.dbg = 'hit editing=' + state.editing + ' armed=' + state.deleteArmed;
+  deleteBtn.addEventListener('click', () => {
     if (!state.editing) return;
-    if (!state.deleteArmed) {
-      state.deleteArmed = true;
-      deleteBtn.classList.add('armed');
-      deleteBtn.textContent = '정말 삭제할까요?';
-      setTimeout(() => {
-        if (!state.deleteArmed) return;
-        state.deleteArmed = false;
-        deleteBtn.classList.remove('armed');
-        deleteBtn.textContent = '삭제';
-      }, 4000);
-      return;
-    }
+    $('#confirmRow').hidden = false;
+    deleteBtn.hidden = true;
+  });
+  $('#confirmCancel').addEventListener('click', () => {
+    $('#confirmRow').hidden = true;
+    deleteBtn.hidden = !state.editing;
+  });
+  $('#confirmDel').addEventListener('click', async () => {
+    if (!state.editing) return;
     const id = state.editing;
-    deleteBtn.disabled = true;
+    const btn = $('#confirmDel');
+    btn.disabled = true;
     try {
       await backend.remove(id);
       closeEntryForm();
       await loadMonth(true);
       toast('삭제했어요');
     } catch (e) {
-      document.documentElement.dataset.dbg2 = 'err ' + (e && e.message ? e.message : String(e));
       console.error(e);
       toast('삭제에 실패했어요.', true);
     } finally {
-      deleteBtn.disabled = false;
-      state.deleteArmed = false;
+      btn.disabled = false;
     }
   });
 
