@@ -1951,8 +1951,8 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
     const meName = SPENDERS[state.me] || '나';
     $('#meLabel').textContent = meName;
     $('#calHint').innerHTML = state.cal === 'mine'
-      ? `<b>${escapeHtml(meName)}</b>${gaParticle(meName)} 적은 내역만 보는 달력 · 초록 도장은 <b>무지출</b>`
-      : '날짜를 누르면 <b>그날 기록</b>을 바로 적을 수 있어요 · 초록 도장은 <b>무지출</b>';
+      ? `<b>${escapeHtml(meName)}</b>${gaParticle(meName)} 적은 내역만 보는 달력 · 카드정산은 ${escapeHtml(meName)} 명의 카드 기준 · 초록 도장은 <b>무지출</b>`
+      : '날짜를 누르면 <b>그날 기록</b>을 바로 적을 수 있어요 · 카드정산 내역도 함께 잡힙니다 · 초록 도장은 <b>무지출</b>';
   }
 
   /* ---------- 선택한 날 내역 ---------- */
