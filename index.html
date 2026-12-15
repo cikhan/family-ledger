@@ -541,6 +541,121 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
   *{animation-duration:.001s !important;transition-duration:.001s !important}
 }
 
+
+/* ================= 달력(첫 화면) ================= */
+.cal-toggle{display:flex;width:100%;border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;background:var(--card)}
+.cal-toggle button{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:5px;
+  border:none;background:transparent;color:var(--ink-soft);
+  padding:7px 4px;font-size:11.5px;font-weight:700;letter-spacing:.02em;
+  transition:background .12s,color .12s;
+}
+.cal-toggle button + button{border-left:1px solid var(--rule)}
+.cal-toggle button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.cal-toggle .me{
+  font-family:var(--mono);font-size:9px;font-weight:500;letter-spacing:.06em;
+  padding:1px 4px;border:1px solid currentColor;border-radius:1px;opacity:.85;
+}
+.hero-month{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px}
+
+.calendar-card{
+  background:var(--card);border:1px solid var(--rule);border-radius:var(--r);
+  overflow:hidden;margin-bottom:11px;touch-action:pan-y;
+}
+.cal-dow{
+  display:grid;grid-template-columns:repeat(7,1fr);
+  background:var(--paper-2);border-bottom:1px solid var(--rule);
+}
+.cal-dow span{
+  text-align:center;padding:6px 0;font-size:10.5px;font-weight:700;
+  letter-spacing:.06em;color:var(--ink-soft);
+}
+.cal-dow span.sun{color:var(--brick)}
+.cal-dow span.sat{color:#2E4B63}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr)}
+.cal-cell{
+  position:relative;min-height:54px;display:flex;flex-direction:column;
+  gap:2px;padding:5px 4px 4px;background:transparent;border:none;
+  border-right:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft);
+  text-align:left;transition:background .1s ease;
+}
+.cal-cell:nth-child(7n){border-right:none}
+.cal-grid > .cal-cell:nth-last-child(-n+7){border-bottom:none}
+.cal-cell.blank{background:var(--paper);pointer-events:none}
+.cal-cell .cd{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--ink);line-height:1}
+.cal-cell.sun .cd{color:var(--brick)}
+.cal-cell.sat .cd{color:#2E4B63}
+.cal-cell .ca{
+  margin-top:auto;text-align:right;font-family:var(--mono);font-size:8.5px;
+  letter-spacing:-.03em;color:var(--ink-soft);white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;
+}
+.cal-cell.has .ca{color:var(--ink);font-weight:500}
+.cal-cell.has{background:#FAF5E9}
+.cal-cell:active{background:var(--paper-2)}
+.cal-cell.today .cd{background:var(--brick);color:#FBEFEA;padding:1px 4px;border-radius:1px;display:inline-block}
+.cal-cell.sel{box-shadow:inset 0 0 0 2px var(--ink);background:#F3ECDA}
+.cal-hint{
+  padding:7px 10px;font-size:10px;color:var(--ink-faint);text-align:center;
+  border-top:1px solid var(--rule-soft);background:var(--card);letter-spacing:.01em;
+}
+.cal-hint b{color:var(--ink-soft);font-weight:700}
+
+/* 수정/삭제 확인 줄 */
+.confirm-row{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  border-top:1px solid var(--rule-soft);background:#F7EDE8;
+  padding:9px 0;margin:0 12px;font-size:11.5px;color:var(--brick);font-weight:700;
+}
+.confirm-row span{flex:1;min-width:120px;letter-spacing:.01em}
+.confirm-yes,.confirm-no{
+  flex:none;border:1px solid var(--rule);border-radius:var(--r);
+  padding:6px 12px;font-size:11.5px;font-weight:700;background:transparent;color:var(--ink);
+}
+.confirm-yes{background:var(--brick);border-color:var(--rule);color:#FBEFEA}
+.confirm-no:active,.confirm-yes:active{transform:translate(1px,1px)}
+
+/* 그날 내역 패널 */
+.day-panel{
+  background:var(--card);border:1px solid var(--rule);border-radius:var(--r);
+  overflow:hidden;
+}
+.day-panel .list-head{padding:8px 11px 6px;border-bottom:2px solid var(--rule);background:var(--card)}
+.day-panel .list{border:none}
+.day-panel .add-row{
+  margin:0;border:none;border-bottom:1px solid var(--rule-soft);border-radius:0;
+  background:transparent;text-align:center;padding:11px;
+}
+.day-panel .add-row:active{background:var(--paper-2);color:var(--ink)}
+.field-inline{flex-direction:row;align-items:center;gap:10px}
+.field-inline .field-label{margin:0;flex:none}
+.field-inline .text-input{flex:1;min-height:40px;padding:8px 10px}
+
+.entry-form{
+  display:flex;flex-direction:column;gap:11px;
+  padding:12px 12px 0;border-bottom:1px solid var(--rule);
+  background:var(--paper);
+}
+.form-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.form-title{font-family:var(--serif);font-size:14px;font-weight:700;letter-spacing:-.01em}
+.form-close{
+  border:1px solid var(--rule-soft);background:transparent;border-radius:var(--r);
+  padding:3px 9px;font-size:11px;font-weight:700;color:var(--ink-soft);
+}
+.form-close:active{background:var(--paper-3);color:var(--ink)}
+.entry-form .sheet-foot{
+  border-top:1px solid var(--rule-soft);background:var(--card);
+  margin:0 -12px;padding:10px 12px calc(12px + var(--safe-b));
+}
+.entry-form .amount-wrap input{font-size:28px}
+@media (min-width:900px){
+  .cal-cell{min-height:66px;padding:6px 6px 5px}
+  .cal-cell .cd{font-size:11.5px}
+  .cal-cell .ca{font-size:9.5px}
+  .cal-hint{text-align:left;padding:8px 12px}
+  .entry-form .amount-wrap input{font-size:32px}
+}
+
 /* ================= 하단 탭 / 월말 카드정산 ================= */
 .page{padding-bottom:calc(var(--tabbar-h,72px) + 58px)}
 .fab{bottom:calc(var(--tabbar-h,72px) + 14px)}
@@ -728,6 +843,12 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
       <section class="summary" aria-label="이번 달 요약">
         <div class="hero">
           <div class="hero-top">
+            <div class="cal-toggle" id="calToggle" role="tablist" aria-label="달력 선택">
+              <button type="button" data-cal="shared" role="tab" aria-selected="true">공유 가계부</button>
+              <button type="button" data-cal="mine" role="tab" aria-selected="false">나의 달력<span class="me" id="meLabel">창일</span></button>
+            </div>
+          </div>
+          <div class="hero-month">
             <button type="button" class="month-btn" id="prevMonth" aria-label="이전 달">‹</button>
             <span class="month-label" id="monthLabel">2026년 12월</span>
             <button type="button" class="month-btn" id="nextMonth" aria-label="다음 달">›</button>
@@ -759,7 +880,15 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
         </div>
       </section>
 
-      <section class="ledger" aria-label="지출 내역">
+      <section class="ledger" aria-label="달력과 그날 내역">
+        <div class="calendar-card" id="calendarCard">
+          <div class="cal-dow" aria-hidden="true">
+            <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
+          </div>
+          <div class="cal-grid" id="calGrid" role="grid" aria-label="이번 달 달력"></div>
+          <p class="cal-hint" id="calHint">날짜를 누르면 <b>그날 기록</b>을 바로 적을 수 있어요 · 달력은 좌우로 넘겨도 바뀝니다</p>
+        </div>
+
         <div class="filters">
           <div class="chips" id="catFilter" role="group" aria-label="구분 필터">
             <button type="button" class="chip" data-cat="all" aria-pressed="true">전체</button>
@@ -774,12 +903,84 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
           </div>
         </div>
 
-        <div class="list-head">
-          <h2>내역</h2>
-          <span id="listMeta">—</span>
+        <div class="day-panel" id="dayPanel">
+          <div class="list-head">
+            <h2 id="dayTitle">오늘</h2>
+            <span id="dayMeta">—</span>
+          </div>
+
+          <form id="entryForm" class="entry-form" novalidate hidden>
+            <div class="form-head">
+              <span class="form-title" id="entryTitle">지출 기록</span>
+              <button type="button" class="form-close" id="formClose">닫기</button>
+            </div>
+
+            <div class="amount-field">
+              <label for="fAmount">금액</label>
+              <div class="amount-wrap">
+                <input id="fAmount" name="amount" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="금액(원)">
+                <span>원</span>
+              </div>
+            </div>
+
+            <fieldset class="field">
+              <legend>구분</legend>
+              <div class="chips pick">
+                <input type="radio" name="category" id="cat-my" value="my"><label for="cat-my" style="--c:#2E4B63;--cs:#E8EDF0"><span class="c-dot"></span>창일용돈</label>
+                <input type="radio" name="category" id="cat-wife" value="wife"><label for="cat-wife" style="--c:#B84A39;--cs:#F5E4DE"><span class="c-dot"></span>애화용돈</label>
+                <input type="radio" name="category" id="cat-living" value="living"><label for="cat-living" style="--c:#8C6A22;--cs:#F2EAD6"><span class="c-dot"></span>생활비</label>
+              </div>
+            </fieldset>
+
+            <div class="field-row">
+              <fieldset class="field">
+                <legend>결제수단</legend>
+                <div class="seg">
+                  <input type="radio" name="payment" id="pay-card" value="card"><label for="pay-card">카드</label>
+                  <input type="radio" name="payment" id="pay-cash" value="cash"><label for="pay-cash">현금·이체</label>
+                </div>
+              </fieldset>
+              <fieldset class="field">
+                <legend>작성자</legend>
+                <div class="seg">
+                  <input type="radio" name="spender" id="who-changil" value="changil"><label for="who-changil">창일</label>
+                  <input type="radio" name="spender" id="who-wife" value="wife"><label for="who-wife">애화</label>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="fMemo">내용</label>
+              <input id="fMemo" class="text-input" type="text" maxlength="60" autocomplete="off" placeholder="예: 점심, 커피, 마트">
+              <div class="memo-chips" id="memoChips">
+                <button type="button" data-memo="점심">점심</button>
+                <button type="button" data-memo="커피">커피</button>
+                <button type="button" data-memo="마트">마트</button>
+                <button type="button" data-memo="배달">배달</button>
+                <button type="button" data-memo="주유">주유</button>
+                <button type="button" data-memo="아이들">아이들</button>
+              </div>
+            </div>
+
+            <div class="field field-inline">
+              <label class="field-label" for="fDate">날짜</label>
+              <input id="fDate" class="text-input" type="date">
+            </div>
+
+            <div class="confirm-row" id="confirmRow" hidden>
+              <span>이 내역을 지울까요?</span>
+              <button type="button" class="confirm-yes" id="confirmDel">삭제</button>
+              <button type="button" class="confirm-no" id="confirmCancel">취소</button>
+            </div>
+            <div class="sheet-foot">
+              <button type="button" class="danger-btn" id="deleteBtn" hidden>삭제</button>
+              <button type="submit" class="primary-btn" id="saveBtn">저장</button>
+            </div>
+          </form>
+
+          <button type="button" class="add-row" id="addRow">＋ 이 날 지출 기록하기</button>
+          <ul class="list" id="list"></ul>
         </div>
-        <ul class="list" id="list"></ul>
-        <button type="button" class="add-row" id="addRow">＋ 지출 기록하기</button>
       </section>
     </div>
     </div><!-- /viewDaily -->
@@ -871,81 +1072,13 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
   <button type="button" class="fab" id="fab"><span class="plus">＋</span><span id="fabLabel">기록</span></button>
 
   <nav class="tabbar" id="tabbar" aria-label="화면 선택">
-    <button type="button" id="tabDaily" data-tab="daily" aria-selected="true"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4.5" y="3.5" width="15" height="17" rx="1.5"/><path d="M8.5 7.5h7M8.5 11h7M8.5 14.5h4"/></svg></span>일일 가계부</button>
+    <button type="button" id="tabDaily" data-tab="daily" aria-selected="true"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4.5" y="3.5" width="15" height="17" rx="1.5"/><path d="M8.5 7.5h7M8.5 11h7M8.5 14.5h4"/></svg></span>달력</button>
     <button type="button" id="tabCards" data-tab="cards" aria-selected="false"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="6" width="17" height="12" rx="1.5"/><path d="M3.5 10h17"/><path d="M7 14.5h3"/></svg></span>카드정산</button>
   </nav>
 </div>
 
-<!-- ===== 입력/수정 시트 ===== -->
 <div id="backdrop" class="backdrop" hidden></div>
 
-<section id="entrySheet" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="entryTitle">
-  <form id="entryForm" novalidate>
-    <div class="sheet-head">
-      <h2 id="entryTitle">지출 기록</h2>
-      <button type="button" class="icon-btn" data-close aria-label="닫기">✕</button>
-    </div>
-    <div class="sheet-body">
-      <div class="amount-field">
-        <label for="fAmount">금액</label>
-        <div class="amount-wrap">
-          <input id="fAmount" name="amount" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="금액(원)">
-          <span>원</span>
-        </div>
-      </div>
-
-      <fieldset class="field">
-        <legend>구분</legend>
-        <div class="chips pick">
-          <input type="radio" name="category" id="cat-my" value="my"><label for="cat-my" style="--c:#2E4B63;--cs:#E8EDF0"><span class="c-dot"></span>창일용돈</label>
-          <input type="radio" name="category" id="cat-wife" value="wife"><label for="cat-wife" style="--c:#B84A39;--cs:#F5E4DE"><span class="c-dot"></span>애화용돈</label>
-          <input type="radio" name="category" id="cat-living" value="living"><label for="cat-living" style="--c:#8C6A22;--cs:#F2EAD6"><span class="c-dot"></span>생활비</label>
-        </div>
-      </fieldset>
-
-      <div class="field-row">
-        <fieldset class="field">
-          <legend>결제수단</legend>
-          <div class="seg">
-            <input type="radio" name="payment" id="pay-card" value="card"><label for="pay-card">카드</label>
-            <input type="radio" name="payment" id="pay-cash" value="cash"><label for="pay-cash">현금·이체</label>
-          </div>
-        </fieldset>
-        <fieldset class="field">
-          <legend>작성자</legend>
-          <div class="seg">
-            <input type="radio" name="spender" id="who-changil" value="changil"><label for="who-changil">창일</label>
-            <input type="radio" name="spender" id="who-wife" value="wife"><label for="who-wife">애화</label>
-          </div>
-        </fieldset>
-      </div>
-
-      <div class="field">
-        <label class="field-label" for="fMemo">내용</label>
-        <input id="fMemo" class="text-input" type="text" maxlength="60" autocomplete="off" placeholder="예: 점심, 커피, 마트">
-        <div class="memo-chips" id="memoChips">
-          <button type="button" data-memo="점심">점심</button>
-          <button type="button" data-memo="커피">커피</button>
-          <button type="button" data-memo="마트">마트</button>
-          <button type="button" data-memo="배달">배달</button>
-          <button type="button" data-memo="주유">주유</button>
-          <button type="button" data-memo="아이들">아이들</button>
-        </div>
-      </div>
-
-      <div class="field">
-        <label class="field-label" for="fDate">날짜</label>
-        <input id="fDate" class="text-input" type="date">
-      </div>
-    </div>
-    <div class="sheet-foot">
-      <button type="button" class="danger-btn" id="deleteBtn" hidden>삭제</button>
-      <button type="submit" class="primary-btn" id="saveBtn">저장</button>
-    </div>
-  </form>
-</section>
-
-<!-- ===== 설정 시트 ===== -->
 <section id="settingsSheet" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
   <div class="sheet-head">
     <h2 id="settingsTitle">설정</h2>
@@ -953,6 +1086,24 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
   </div>
   <div class="sheet-body">
     <div class="setting-status" id="modeStatus"></div>
+
+    <div class="field">
+      <p class="field-label">나는 누구인가</p>
+      <div class="seg" id="meSeg">
+        <input type="radio" name="me" id="me-changil" value="changil"><label for="me-changil">창일</label>
+        <input type="radio" name="me" id="me-wife" value="wife"><label for="me-wife">애화</label>
+      </div>
+      <p class="fineprint" id="meNote">‘나의 달력’은 이 기기에서 내가 적은 내역만 모아 봅니다. 두 분이 각자 폰에서 자기 이름을 골라 두세요.</p>
+    </div>
+
+    <div class="field">
+      <p class="field-label">첫 화면 달력</p>
+      <div class="seg" id="startSeg">
+        <input type="radio" name="startCal" id="sc-shared" value="shared"><label for="sc-shared">공유 가계부</label>
+        <input type="radio" name="startCal" id="sc-mine" value="mine"><label for="sc-mine">나의 달력</label>
+      </div>
+      <p class="fineprint">앱을 열면 고른 달력이 먼저 나옵니다. 달력 위 <b>공유 가계부 / 나의 달력</b>을 눌러도, 달력을 좌우로 넘겨도 바로 바뀝니다.</p>
+    </div>
 
     <form id="pinForm" class="pin-form">
       <p class="field-label">가족 PIN 변경</p>
@@ -1075,6 +1226,8 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
     entries: 'fl.entries.v1',
     spender: 'fl.lastSpender',
     category: 'fl.lastCategory',
+    me: 'fl.me',
+    startCal: 'fl.startCalendar',
   };
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -1289,6 +1442,9 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
     cat: 'all',
     who: 'all',
     tab: 'daily',
+    cal: 'shared',
+    me: 'changil',
+    selected: todayISO(),
     entries: [],
     loading: false,
     editing: null,
@@ -1464,12 +1620,13 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
 
   function renderAll() {
     renderSummary();
-    renderList();
+    renderCalendar();
+    renderDay();
     renderModeBanner();
   }
 
   function renderSummary() {
-    const entries = state.entries;
+    const entries = scopedEntries();
     const total = entries.reduce((s, e) => s + Number(e.amount || 0), 0);
     const by = {
       my: { sum: 0, count: 0 },
@@ -1488,7 +1645,8 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
     const days = isThisMonth ? Math.max(1, now.getDate()) : daysInMonth(state.ym);
 
     $('#monthLabel').textContent = ymLabel(state.ym);
-    $('#heroKicker').textContent = isThisMonth ? '이번 달 지출' : `${m}월 지출`;
+    const scopeWord = state.cal === 'mine' ? '내 지출' : '지출';
+    $('#heroKicker').textContent = isThisMonth ? `이번 달 ${scopeWord}` : `${m}월 ${scopeWord}`;
     $('#heroTotal').innerHTML = `${won(total)}<span class="won">원</span>`;
 
     if (entries.length === 0) {
@@ -1516,68 +1674,119 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
     });
   }
 
-  function filteredEntries() {
+  function scopedEntries() {
     return state.entries
-      .filter(e => (state.cat === 'all' || e.category === state.cat) &&
+      .filter(e => (state.cal === 'shared' || e.spender === state.me) &&
+                   (state.cat === 'all' || e.category === state.cat) &&
                    (state.who === 'all' || e.spender === state.who))
       .slice()
       .sort(sortEntries);
   }
+  const filteredEntries = scopedEntries; // CSV 내보내기도 화면과 같은 범위를 씁니다
 
-  function renderList() {
+  function wonShort(n) {
+    const v = Number(n || 0);
+    if (!v) return '';
+    if (v >= 1000000) return Math.round(v / 10000) + '만';
+    return won(v);
+  }
+
+  function gaParticle(name) {
+    const str = String(name || '');
+    if (!str) return '가';
+    const code = str.charCodeAt(str.length - 1) - 0xAC00;
+    if (code < 0 || code > 11171) return '가';
+    return code % 28 === 0 ? '가' : '이';
+  }
+
+  function defaultSelectedFor(ym) {
+    return ym === currentYM() ? todayISO() : `${ym}-01`;
+  }
+
+  function setCalendar(cal) {
+    if (cal !== 'shared' && cal !== 'mine') return;
+    if (state.cal === cal) return;
+    state.cal = cal;
+    renderAll();
+  }
+
+  /* ---------- 달력 ---------- */
+  function renderCalendar() {
+    const grid = $('#calGrid');
+    if (!grid) return;
+    const { y, m } = ymParts(state.ym);
+    const firstDow = new Date(y, m - 1, 1).getDay();
+    const dim = daysInMonth(state.ym);
+    const sums = new Map();
+    for (const e of scopedEntries()) {
+      if (String(e.spent_at).slice(0, 7) !== state.ym) continue;
+      sums.set(e.spent_at, (sums.get(e.spent_at) || 0) + Number(e.amount || 0));
+    }
+    const today = todayISO();
+    const cells = [];
+    for (let i = 0; i < firstDow; i++) cells.push('<div class="cal-cell blank" aria-hidden="true"></div>');
+    for (let d = 1; d <= dim; d++) {
+      const iso = `${state.ym}-${pad2(d)}`;
+      const dow = new Date(y, m - 1, d).getDay();
+      const sum = sums.get(iso) || 0;
+      const cls = 'cal-cell' + (dow === 0 ? ' sun' : '') + (dow === 6 ? ' sat' : '') +
+        (iso === today ? ' today' : '') + (iso === state.selected ? ' sel' : '') + (sum ? ' has' : '');
+      cells.push(`<button type="button" class="${cls}" data-date="${iso}" aria-label="${m}월 ${d}일 ${sum ? won(sum) + '원' : '기록 없음'}">
+        <span class="cd">${d}</span>
+        <span class="ca num">${wonShort(sum)}</span>
+      </button>`);
+    }
+    const tail = (7 - ((firstDow + dim) % 7)) % 7;
+    for (let i = 0; i < tail; i++) cells.push('<div class="cal-cell blank" aria-hidden="true"></div>');
+    grid.innerHTML = cells.join('');
+
+    $$('#calToggle button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.cal === state.cal)));
+    const meName = SPENDERS[state.me] || '나';
+    $('#meLabel').textContent = meName;
+    $('#calHint').innerHTML = state.cal === 'mine'
+      ? `<b>${escapeHtml(meName)}</b>${gaParticle(meName)} 적은 내역만 보이는 달력이에요 · 좌우로 넘기면 공유 가계부`
+      : '날짜를 누르면 <b>그날 기록</b>을 바로 적을 수 있어요 · 좌우로 넘기면 나의 달력';
+  }
+
+  /* ---------- 선택한 날 내역 ---------- */
+  function renderDay() {
     const listEl = $('#list');
-    const rows = filteredEntries();
+    const date = state.selected;
+    const [yy, mm, dd] = date.split('-').map(Number);
+    const wd = WEEKDAYS[new Date(yy, mm - 1, dd).getDay()];
+    const rows = scopedEntries().filter(e => e.spent_at === date);
     const sum = rows.reduce((s, e) => s + Number(e.amount || 0), 0);
-    $('#listMeta').textContent = rows.length ? `${rows.length}건 · ${won(sum)}원` : '0건';
+
+    $('#dayTitle').textContent = `${mm}월 ${dd}일 (${wd})` + (date === todayISO() ? ' · 오늘' : '');
+    $('#dayMeta').textContent = rows.length ? `${rows.length}건 · ${won(sum)}원` : '기록 없음';
 
     if (!rows.length) {
-      const hasAny = state.entries.length > 0;
       listEl.innerHTML = `
         <li class="empty">
-          <span class="emo">🧾</span>
-          <strong>${hasAny ? '조건에 맞는 내역이 없어요' : '이번 달 기록이 아직 없어요'}</strong>
-          <span>${hasAny ? '필터를 바꿔 보세요.' : '아래 <b>＋ 기록</b>을 눌러 첫 지출을 적어 보세요.'}</span>
+          <span class="emo"></span>
+          <strong>${state.entries.length ? '이 날은 기록이 없어요' : '이번 달 기록이 아직 없어요'}</strong>
+          <span>${form.hidden ? '위 <b>＋ 이 날 지출 기록하기</b>를 눌러 적어 보세요.' : '위 폼에 적고 <b>저장</b>을 눌러 주세요.'}</span>
         </li>`;
       return;
     }
 
-    const groups = new Map();
-    for (const e of rows) {
-      if (!groups.has(e.spent_at)) groups.set(e.spent_at, []);
-      groups.get(e.spent_at).push(e);
-    }
-
-    const today = todayISO();
-    const html = [];
-    for (const [date, items] of groups) {
-      const [yy, mm, dd] = date.split('-').map(Number);
-      const wd = WEEKDAYS[new Date(yy, mm - 1, dd).getDay()];
-      const daySum = items.reduce((s, e) => s + Number(e.amount || 0), 0);
-      html.push(`<li class="day-head">
-        <span class="d">${mm}월 ${dd}일 (${wd})</span>
-        ${date === today ? '<span class="today">오늘</span>' : ''}
-        <span class="sum">${won(daySum)}원</span>
-      </li>`);
-      for (const e of items) {
-        const cat = CATS[e.category] || { label: e.category, color: '#888', soft: '#eee' };
-        const memo = (e.memo || '').trim();
-        html.push(`<li>
-          <button type="button" class="entry" data-id="${escapeAttr(e.id)}"
-                  style="--c:${cat.color};--cs:${cat.soft}">
-            <span class="entry-dot" aria-hidden="true"></span>
-            <span class="entry-main">
-              <span class="entry-top">
-                <span class="entry-cat">${cat.label}</span>
-                <span class="entry-memo ${memo ? '' : 'empty'}">${memo ? escapeHtml(memo) : '내용 없음'}</span>
-              </span>
-              <span class="entry-sub">${PAYMENTS[e.payment_method] || e.payment_method} · ${SPENDERS[e.spender] || e.spender}</span>
+    listEl.innerHTML = rows.map(e => {
+      const cat = CATS[e.category] || { label: e.category, color: '#888', soft: '#eee' };
+      const memo = (e.memo || '').trim();
+      return `<li>
+        <button type="button" class="entry" data-id="${escapeAttr(e.id)}" style="--c:${cat.color};--cs:${cat.soft}">
+          <span class="entry-dot" aria-hidden="true"></span>
+          <span class="entry-main">
+            <span class="entry-top">
+              <span class="entry-cat">${cat.label}</span>
+              <span class="entry-memo ${memo ? '' : 'empty'}">${memo ? escapeHtml(memo) : '내용 없음'}</span>
             </span>
-            <span class="entry-price"><span class="entry-amt">${won(e.amount)}<span class="won">원</span></span></span>
-          </button>
-        </li>`);
-      }
-    }
-    listEl.innerHTML = html.join('');
+            <span class="entry-sub">${PAYMENTS[e.payment_method] || e.payment_method} · ${SPENDERS[e.spender] || e.spender}</span>
+          </span>
+          <span class="entry-price"><span class="entry-amt">${won(e.amount)}<span class="won">원</span></span></span>
+        </button>
+      </li>`;
+    }).join('');
   }
 
   function escapeHtml(s) {
@@ -1593,29 +1802,59 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
     if (!b) return;
     state.cat = b.dataset.cat;
     $$('#catFilter .chip').forEach(c => c.setAttribute('aria-pressed', String(c === b)));
-    renderList();
+    renderAll();
   });
   $('#whoFilter').addEventListener('click', (ev) => {
     const b = ev.target.closest('button[data-who]');
     if (!b) return;
     state.who = b.dataset.who;
     $$('#whoFilter .chip').forEach(c => c.setAttribute('aria-pressed', String(c === b)));
-    renderList();
+    renderAll();
   });
   $('#prevMonth').addEventListener('click', () => {
     state.ym = shiftYM(state.ym, -1);
+    state.selected = defaultSelectedFor(state.ym);
     loadMonth();
   });
   $('#nextMonth').addEventListener('click', () => {
     state.ym = shiftYM(state.ym, 1);
+    state.selected = defaultSelectedFor(state.ym);
     loadMonth();
   });
+
+  /* 달력: 날짜 클릭 / 달력 전환 / 좌우 스와이프 */
+  $('#calToggle').addEventListener('click', (ev) => {
+    const b = ev.target.closest('button[data-cal]');
+    if (b) setCalendar(b.dataset.cal);
+  });
+  $('#calGrid').addEventListener('click', (ev) => {
+    const cell = ev.target.closest('.cal-cell[data-date]');
+    if (!cell) return;
+    state.selected = cell.dataset.date;
+    renderCalendar();
+    renderDay();
+    openEntryForm(null, state.selected);
+  });
+  (() => {
+    const card = $('#calendarCard');
+    let tX = null, tY = null;
+    card.addEventListener('touchstart', (ev) => {
+      const t = ev.touches[0]; tX = t.clientX; tY = t.clientY;
+    }, { passive: true });
+    card.addEventListener('touchend', (ev) => {
+      if (tX == null) return;
+      const t = ev.changedTouches[0];
+      const dx = t.clientX - tX, dy = t.clientY - tY;
+      tX = null;
+      if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+      setCalendar(state.cal === 'shared' ? 'mine' : 'shared');
+    }, { passive: true });
+  })();
   $('#retryBtn').addEventListener('click', () => loadMonth());
 
   /* =========================================================
      7) 입력/수정 시트
      ========================================================= */
-  const entrySheet = $('#entrySheet');
   const settingsSheet = $('#settingsSheet');
   const backdrop = $('#backdrop');
   const form = $('#entryForm');
@@ -1632,15 +1871,10 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
   }
   function closeSheets() {
     backdrop.hidden = true;
-    entrySheet.hidden = true;
     settingsSheet.hidden = true;
     $('#cardSheet').hidden = true;
     $('#importSheet').hidden = true;
     document.body.style.overflow = '';
-    state.editing = null;
-    state.deleteArmed = false;
-    deleteBtn.classList.remove('armed');
-    deleteBtn.textContent = '삭제';
     cstate.editing = null;
     cstate.pending = null;
     cstate.undoArmed = false;
@@ -1649,7 +1883,9 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
   $$('[data-close]').forEach(b => b.addEventListener('click', closeSheets));
   backdrop.addEventListener('click', closeSheets);
   document.addEventListener('keydown', (ev) => {
-    if (ev.key === 'Escape' && !backdrop.hidden) closeSheets();
+    if (ev.key !== 'Escape') return;
+    if (!backdrop.hidden) { closeSheets(); return; }
+    if (typeof closeEntryForm === 'function' && !form.hidden) closeEntryForm();
   });
 
   function setRadio(name, value) {
@@ -1661,9 +1897,10 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
     return el ? el.value : null;
   }
 
-  function openEntrySheet(entry) {
+  function openEntryForm(entry, dateIso) {
     state.editing = entry ? entry.id : null;
     state.deleteArmed = false;
+    $('#confirmRow').hidden = true;
     deleteBtn.hidden = !entry;
     deleteBtn.classList.remove('armed');
     deleteBtn.textContent = '삭제';
@@ -1681,23 +1918,36 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
       amountInput.value = '';
       setRadio('category', store.get(LS.category) || 'living');
       setRadio('payment', 'card');
-      setRadio('spender', store.get(LS.spender) || 'changil');
+      setRadio('spender', state.cal === 'mine' ? state.me : (store.get(LS.spender) || state.me || 'changil'));
       memoInput.value = '';
-      dateInput.value = todayISO();
+      dateInput.value = dateIso || state.selected || todayISO();
     }
-    openSheet(entrySheet);
+    form.hidden = false;
+    $('#addRow').hidden = true;
+    const top = form.getBoundingClientRect().top + window.scrollY - 74;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     setTimeout(() => amountInput.focus({ preventScroll: true }), 120);
   }
 
-  function closeEntrySheet() {
-    closeSheets();
+  function closeEntryForm() {
+    form.hidden = true;
+    $('#addRow').hidden = false;
+    state.editing = null;
+    state.deleteArmed = false;
+    $('#confirmRow').hidden = true;
+    deleteBtn.hidden = true;
+    deleteBtn.classList.remove('armed');
+    deleteBtn.textContent = '삭제';
+    $('#entryTitle').textContent = '지출 기록';
+    saveBtn.textContent = '저장';
   }
+  $('#formClose').addEventListener('click', closeEntryForm);
 
   $('#fab').addEventListener('click', () => {
     if (state.tab === 'cards') openCardSheet(null);
-    else openEntrySheet(null);
+    else openEntryForm(null, state.selected);
   });
-  $('#addRow').addEventListener('click', () => openEntrySheet(null));
+  $('#addRow').addEventListener('click', () => openEntryForm(null, state.selected));
 
   amountInput.addEventListener('input', () => {
     const digits = amountInput.value.replace(/[^\d]/g, '').slice(0, 9);
@@ -1719,7 +1969,7 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
     const btn = ev.target.closest('.entry[data-id]');
     if (!btn) return;
     const entry = state.entries.find(e => String(e.id) === btn.dataset.id);
-    if (entry) openEntrySheet(entry);
+    if (entry) openEntryForm(entry);
   });
 
   form.addEventListener('submit', async (ev) => {
@@ -1748,8 +1998,9 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
       store.set(LS.spender, data.spender);
       store.set(LS.category, data.category);
       const targetYM = data.spent_at.slice(0, 7);
-      if (targetYM !== state.ym) state.ym = targetYM;
-      closeEntrySheet();
+      state.ym = targetYM;
+      state.selected = data.spent_at;
+      closeEntryForm();
       await loadMonth(true);
       toast(editingId ? '수정했어요' : '저장했어요');
     } catch (e) {
@@ -1762,40 +2013,37 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
   });
 
   function shakeSheet() {
-    const sheet = entrySheet;
+    const sheet = form;
     sheet.animate(
       [{ transform: 'translateY(0)' }, { transform: 'translateY(-6px)' }, { transform: 'translateY(0)' }],
       { duration: 240, easing: 'ease' }
     );
   }
 
-  deleteBtn.addEventListener('click', async () => {
+  deleteBtn.addEventListener('click', () => {
     if (!state.editing) return;
-    if (!state.deleteArmed) {
-      state.deleteArmed = true;
-      deleteBtn.classList.add('armed');
-      deleteBtn.textContent = '정말 삭제할까요?';
-      setTimeout(() => {
-        if (!state.deleteArmed) return;
-        state.deleteArmed = false;
-        deleteBtn.classList.remove('armed');
-        deleteBtn.textContent = '삭제';
-      }, 4000);
-      return;
-    }
+    $('#confirmRow').hidden = false;
+    deleteBtn.hidden = true;
+  });
+  $('#confirmCancel').addEventListener('click', () => {
+    $('#confirmRow').hidden = true;
+    deleteBtn.hidden = !state.editing;
+  });
+  $('#confirmDel').addEventListener('click', async () => {
+    if (!state.editing) return;
     const id = state.editing;
-    deleteBtn.disabled = true;
+    const btn = $('#confirmDel');
+    btn.disabled = true;
     try {
       await backend.remove(id);
-      closeEntrySheet();
+      closeEntryForm();
       await loadMonth(true);
       toast('삭제했어요');
     } catch (e) {
       console.error(e);
       toast('삭제에 실패했어요.', true);
     } finally {
-      deleteBtn.disabled = false;
-      state.deleteArmed = false;
+      btn.disabled = false;
     }
   });
 
@@ -1841,8 +2089,34 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
      ========================================================= */
   $('#settingsBtn').addEventListener('click', () => {
     renderModeStatus();
+    renderSettingsState();
     openSheet(settingsSheet);
   });
+
+  function renderSettingsState() {
+    $$('#meSeg input[name="me"]').forEach(r => { r.checked = r.value === state.me; });
+    const startPref = store.get(LS.startCal) === 'mine' ? 'mine' : 'shared';
+    $$('#startSeg input[name="startCal"]').forEach(r => { r.checked = r.value === startPref; });
+    const note = $('#meNote');
+    if (note) {
+      const meName = SPENDERS[state.me] || '나';
+      note.innerHTML = `‘나의 달력’은 이 기기에서 <b>${escapeHtml(meName)}</b>${gaParticle(meName)} 적은 내역만 모아 봅니다. 두 분이 각자 폰에서 자기 이름을 골라 두세요.`;
+    }
+  }
+
+  $$('#meSeg input[name="me"]').forEach(r => r.addEventListener('change', () => {
+    if (!r.checked) return;
+    state.me = r.value === 'wife' ? 'wife' : 'changil';
+    store.set(LS.me, state.me);
+    renderSettingsState();
+    renderAll();
+  }));
+
+  $$('#startSeg input[name="startCal"]').forEach(r => r.addEventListener('change', () => {
+    if (!r.checked) return;
+    store.set(LS.startCal, r.value === 'mine' ? 'mine' : 'shared');
+    setCalendar(r.value);
+  }));
 
   function renderModeStatus() {
     const el = $('#modeStatus');
@@ -2874,6 +3148,11 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
      10) 시작
      ========================================================= */
   async function init() {
+    // 이 기기의 달력 설정 (첫 화면 / 나)
+    state.cal = store.get(LS.startCal) === 'mine' ? 'mine' : 'shared';
+    state.me = store.get(LS.me) === 'wife' ? 'wife' : 'changil';
+    state.selected = defaultSelectedFor(state.ym);
+
     // 잠금 화면 안내
     $('#lockHint').innerHTML = LIVE
       ? '가족 PIN <b>4~6자리</b>를 입력하세요.'
