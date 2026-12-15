@@ -1686,14 +1686,20 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
     const el = $('#modeBanner');
     el.hidden = true;
     el.innerHTML = '';
+    const parts = [];
     if (!LIVE) {
-      el.hidden = false;
-      el.className = 'banner demo';
-      el.innerHTML = '<span><b>로컬 데모 모드</b> · 지금은 이 기기에만 저장돼요. Supabase를 연결하면 두 분 폰에서 같이 볼 수 있어요.</span>';
+      parts.push({ cls: 'demo', html: '<span><b>로컬 데모 모드</b> · 지금은 이 기기에만 저장돼요. Supabase를 연결하면 두 분 폰에서 같이 볼 수 있어요.</span>' });
     } else if (state.pin === DEFAULT_PIN) {
+      parts.push({ cls: 'warn', html: '<span><b>기본 PIN(1234)을 쓰고 있어요.</b> 설정에서 꼭 바꿔 주세요.</span>' });
+    }
+    // 이 폰에서 누구로 보는지 고른 적이 없으면 개인 용돈이 안 보일 수 있으니 한 번 알려 준다
+    if (!store.get(LS.me)) {
+      parts.push({ cls: 'warn', html: '<span>이 폰은 <b>누구</b>인가요? 설정(⚙) → <b>나는 누구인가</b>에서 골라 주세요. 지금은 <b>' + escapeHtml(SPENDERS[state.me] || '창일') + '</b>로 보고 있어요.</span>' });
+    }
+    if (parts.length) {
       el.hidden = false;
-      el.className = 'banner warn';
-      el.innerHTML = '<span><b>기본 PIN(1234)을 쓰고 있어요.</b> 설정에서 꼭 바꿔 주세요.</span>';
+      el.className = 'banner ' + parts[0].cls;
+      el.innerHTML = parts.map(p => p.html).join('<br>');
     }
   }
 
