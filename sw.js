@@ -1,5 +1,5 @@
 /* 우리집 가계부 — 오프라인에서도 마지막 화면을 열 수 있게 해 주는 서비스 워커 */
-const CACHE = 'family-ledger-v5';
+const CACHE = 'family-ledger-v6';
 const SHELL = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
