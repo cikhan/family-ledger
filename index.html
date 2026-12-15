@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>우리집 가계부</title>
-<meta name="description" content="창일·애화가 함께 쓰는 모바일 가계부 — 창일용돈·애화용돈·생활비를 바로 기록하고 합계를 확인하세요.">
+<title>자린고비 가계부</title>
+<meta name="description" content="자린고비 가계부 — 창일·애화가 함께 쓰는 모바일 가계부 — 창일용돈·애화용돈·생활비를 바로 기록하고 합계를 확인하세요.">
 <meta name="theme-color" content="#F6F2E9">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="우리집 가계부">
+<meta name="apple-mobile-web-app-title" content="자린고비 가계부">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,7 +19,7 @@
 <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
 <style>
 /* =========================================================
-   우리집 가계부 — "종이 가계부 · 에디토리얼" 테마
+   자린고비 가계부 — "종이 가계부 · 에디토리얼" 테마
    팔레트: 종이 #F6F2E9 / 크림 #FDFBF6 / 잉크 #1C1B18
    포인트: 딥 포레스트 #1F4E3D(수입·여유), 테라코타 #B84A39(지출·주의)
    형태: 0~4px 각진 모서리, 1px 실선, 오프셋 그림자만 절제해서
@@ -233,11 +233,26 @@ h1,h2,h3,p{margin:0}
   font-family:var(--mono);font-size:9.5px;color:var(--ink-soft);
   letter-spacing:.2em;text-transform:uppercase;margin-top:15px;
 }
+.hero-sum{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:5px}
+.hero-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.hero-badges:empty{display:none}
 .hero-total{
   font-family:var(--serif);font-size:clamp(33px,9.8vw,43px);font-weight:700;
-  letter-spacing:-.03em;line-height:1.1;margin-top:5px;
+  letter-spacing:-.03em;line-height:1.1;
   font-variant-numeric:tabular-nums;
 }
+.hero-badge{
+  flex:none;display:inline-flex;align-items:center;gap:4px;
+  background:var(--brand);color:#F7F4EA;border:1px solid var(--ink);border-radius:1px;
+  padding:4px 8px;font-size:10.5px;font-weight:700;letter-spacing:.03em;
+  transform:rotate(-1.5deg);
+}
+.hero-badge::before{content:"";width:4px;height:4px;background:#F7F4EA;border-radius:50%;opacity:.85}
+.hero-badge.dday{
+  background:transparent;color:var(--brick);border-color:var(--brick);
+  transform:rotate(1deg);letter-spacing:.01em;
+}
+.hero-badge.dday::before{background:var(--brick)}
 .hero-total .won{
   font-family:var(--sans);font-size:.36em;font-weight:700;margin-left:5px;
   color:var(--ink-soft);letter-spacing:.02em;
@@ -591,6 +606,13 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
   overflow:hidden;text-overflow:ellipsis;
 }
 .cal-cell.has .ca{color:var(--ink);font-weight:500}
+.zero-stamp{
+  margin-top:auto;align-self:flex-end;
+  font-size:7.5px;font-weight:700;letter-spacing:.01em;line-height:1.25;
+  color:var(--brand);border:1px solid var(--brand);border-radius:1px;
+  padding:0 2px;background:rgba(31,78,61,.06);
+  transform:rotate(-4deg);
+}
 .cal-cell.has{background:#FAF5E9}
 .cal-cell:active{background:var(--paper-2)}
 .cal-cell.today .cd{background:var(--brick);color:#FBEFEA;padding:1px 4px;border-radius:1px;display:inline-block}
@@ -627,6 +649,10 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
   background:transparent;text-align:center;padding:11px;
 }
 .day-panel .add-row:active{background:var(--paper-2);color:var(--ink)}
+.close-select{
+  width:100%;max-width:none;padding:10px 30px 10px 11px;font-size:13px;
+  background-color:var(--card);border-color:var(--rule);
+}
 .field-inline{flex-direction:row;align-items:center;gap:10px}
 .field-inline .field-label{margin:0;flex:none}
 .field-inline .text-input{flex:1;min-height:40px;padding:8px 10px}
@@ -652,6 +678,7 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
   .cal-cell{min-height:66px;padding:6px 6px 5px}
   .cal-cell .cd{font-size:11.5px}
   .cal-cell .ca{font-size:9.5px}
+  .zero-stamp{font-size:8.5px;padding:1px 4px}
   .cal-hint{text-align:left;padding:8px 12px}
   .entry-form .amount-wrap input{font-size:32px}
 }
@@ -785,7 +812,7 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
     <span class="brand-mark" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5.5" width="18" height="13" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M3 9.5h18" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="14.5" r="1.4" fill="currentColor"/></svg>
     </span>
-    <h1>우리집 가계부</h1>
+    <h1>자린고비 가계부</h1>
     <p class="lock-sub">가족 PIN을 입력해 주세요</p>
 
     <div class="pin-dots" id="pinDots" aria-hidden="true"></div>
@@ -819,8 +846,8 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
         <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5.5" width="18" height="13" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M3 9.5h18" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="14.5" r="1.4" fill="currentColor"/></svg>
       </span>
       <div class="brand-text">
-        <strong>우리집 가계부</strong>
-        <span class="brand-sub">Family Ledger · 창일 · 애화</span>
+        <strong>자린고비 가계부</strong>
+        <span class="brand-sub">Jaringobi Ledger</span>
       </div>
     </div>
     <div class="top-actions">
@@ -854,7 +881,13 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
             <button type="button" class="month-btn" id="nextMonth" aria-label="다음 달">›</button>
           </div>
           <p class="hero-kicker" id="heroKicker">이번 달 지출</p>
-          <p class="hero-total num" id="heroTotal">0<span class="won">원</span></p>
+          <div class="hero-sum">
+            <p class="hero-total num" id="heroTotal">0<span class="won">원</span></p>
+          </div>
+          <div class="hero-badges">
+            <span class="hero-badge" id="heroZero" hidden>무지출 0일</span>
+            <span class="hero-badge dday" id="heroDday" hidden>마감 D-16 · 16일만 더 버티자!</span>
+          </div>
           <p class="hero-meta" id="heroMeta">기록을 불러오는 중…</p>
         </div>
 
@@ -1064,7 +1097,7 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
     </section>
 
     <footer class="colophon">
-      <p class="colophon-mark">우리집 가계부</p>
+      <p class="colophon-mark">자린고비 가계부</p>
       <p>창일 · 애화가 함께 적는 이달의 살림</p>
     </footer>
   </main>
@@ -1105,6 +1138,12 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
       <p class="fineprint">앱을 열면 고른 달력이 먼저 나옵니다. 달력 위 <b>공유 가계부 / 나의 달력</b>을 눌러도, 달력을 좌우로 넘겨도 바로 바뀝니다.</p>
     </div>
 
+    <div class="field">
+      <p class="field-label">생활비 마감 기준일</p>
+      <select id="closeDaySelect" class="select close-select" aria-label="생활비 마감 기준일"></select>
+      <p class="fineprint">월급날이나 카드 정산일을 기준으로 <b>마감까지 D-N일</b>을 셉니다. 남은 날이 <b>일주일 이하</b>가 되면 응원 문구가 바뀝니다. 기본값은 매월 말일입니다.</p>
+    </div>
+
     <form id="pinForm" class="pin-form">
       <p class="field-label">가족 PIN 변경</p>
       <input id="curPin" class="text-input" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="현재 PIN" aria-label="현재 PIN">
@@ -1125,7 +1164,7 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
     </details>
 
     <button type="button" class="danger-btn wide" id="logoutBtn">로그아웃 (PIN 다시 입력)</button>
-    <p class="fineprint">우리집 가계부 · 창일 · 애화<br>기록은 가족 PIN을 아는 사람만 볼 수 있어요. PIN은 가족끼리만 공유해 주세요.</p>
+    <p class="fineprint">자린고비 가계부 · 창일 · 애화<br>기록은 가족 PIN을 아는 사람만 볼 수 있어요. PIN은 가족끼리만 공유해 주세요.</p>
   </div>
 </section>
 
@@ -1228,6 +1267,7 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
     category: 'fl.lastCategory',
     me: 'fl.me',
     startCal: 'fl.startCalendar',
+    closeDay: 'fl.closeDay',
   };
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -1656,6 +1696,30 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
       $('#heroMeta').textContent = `총 ${entries.length}건 · 하루 평균 ${won(avg)}원`;
     }
 
+    // 무지출(0원) 날 — 이번 달 지난 날짜 중 쓴 게 없는 날
+    const zeroDays = countZeroDays();
+    const zeroEl = $('#heroZero');
+    if (zeroEl) {
+      zeroEl.hidden = zeroDays <= 0;
+      zeroEl.textContent = `무지출 ${zeroDays}일`;
+    }
+
+    // 생활비 마감 카운트다운 (이번 달을 보고 있을 때만)
+    const ddayEl = $('#heroDday');
+    if (ddayEl) {
+      const dday = ddayInfo();
+      const showDday = state.ym === currentYM() && dday.diff >= 0;
+      ddayEl.hidden = !showDday;
+      if (showDday) {
+        const n = dday.diff;
+        ddayEl.textContent = n === 0
+          ? '마감 D-0 · 오늘만 버티자!'
+          : n <= 7
+            ? `마감 D-${n} · 일주일만 더 버티면 된다!`
+            : `마감 D-${n} · ${n}일만 더 버티자!`;
+      }
+    }
+
     for (const key of Object.keys(CATS)) {
       const s = by[key].sum;
       const c = by[key].count;
@@ -1672,6 +1736,48 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
       const base = { all: '전체', my: '창일용돈', wife: '애화용돈', living: '생활비' }[chip.dataset.cat];
       chip.innerHTML = c > 0 ? `${base}<span class="n">${c}</span>` : base;
     });
+  }
+
+  function closeDaySetting() {
+    const v = store.get(LS.closeDay);
+    if (!v || v === 'last') return 'last';
+    const n = Number(v);
+    return (n >= 1 && n <= 28) ? n : 'last';
+  }
+
+  function ddayInfo() {
+    const now = new Date();
+    const y = now.getFullYear(), m = now.getMonth();
+    const today = new Date(y, m, now.getDate());
+    const cd = closeDaySetting();
+    const lastDay = new Date(y, m + 1, 0).getDate();
+    const day = cd === 'last' ? lastDay : Math.min(cd, lastDay);
+    let deadline = new Date(y, m, day);
+    if (deadline < today) {
+      const nLast = new Date(y, m + 2, 0).getDate();
+      const nDay = cd === 'last' ? nLast : Math.min(cd, nLast);
+      deadline = new Date(y, m + 1, nDay);
+    }
+    return { diff: Math.round((deadline - today) / 86400000), day: deadline.getDate() };
+  }
+
+  function countZeroDays() {
+    const thisYM = currentYM();
+    if (state.ym > thisYM) return 0;
+    const { y, m } = ymParts(state.ym);
+    const now = new Date();
+    const isThis = now.getFullYear() === y && now.getMonth() + 1 === m;
+    const lastDay = isThis ? now.getDate() : daysInMonth(state.ym);
+    const sums = new Map();
+    for (const e of scopedEntries()) {
+      if (String(e.spent_at).slice(0, 7) !== state.ym) continue;
+      sums.set(e.spent_at, true);
+    }
+    let n = 0;
+    for (let d = 1; d <= lastDay; d++) {
+      if (!sums.get(`${state.ym}-${pad2(d)}`)) n++;
+    }
+    return n;
   }
 
   function scopedEntries() {
@@ -1729,11 +1835,18 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
       const iso = `${state.ym}-${pad2(d)}`;
       const dow = new Date(y, m - 1, d).getDay();
       const sum = sums.get(iso) || 0;
+      const isFuture = iso > today;
+      const isZero = !isFuture && sum === 0;
       const cls = 'cal-cell' + (dow === 0 ? ' sun' : '') + (dow === 6 ? ' sat' : '') +
-        (iso === today ? ' today' : '') + (iso === state.selected ? ' sel' : '') + (sum ? ' has' : '');
-      cells.push(`<button type="button" class="${cls}" data-date="${iso}" aria-label="${m}월 ${d}일 ${sum ? won(sum) + '원' : '기록 없음'}">
+        (iso === today ? ' today' : '') + (iso === state.selected ? ' sel' : '') +
+        (sum ? ' has' : '') + (isZero ? ' zero' : '');
+      const mark = isFuture ? '' : (isZero
+        ? '<span class="zero-stamp">무지출</span>'
+        : `<span class="ca num">${wonShort(sum)}</span>`);
+      const label = isFuture ? `${m}월 ${d}일` : (isZero ? `${m}월 ${d}일 무지출` : `${m}월 ${d}일 ${won(sum)}원`);
+      cells.push(`<button type="button" class="${cls}" data-date="${iso}" aria-label="${label}">
         <span class="cd">${d}</span>
-        <span class="ca num">${wonShort(sum)}</span>
+        ${mark}
       </button>`);
     }
     const tail = (7 - ((firstDow + dim) % 7)) % 7;
@@ -1744,8 +1857,8 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
     const meName = SPENDERS[state.me] || '나';
     $('#meLabel').textContent = meName;
     $('#calHint').innerHTML = state.cal === 'mine'
-      ? `<b>${escapeHtml(meName)}</b>${gaParticle(meName)} 적은 내역만 보이는 달력이에요 · 좌우로 넘기면 공유 가계부`
-      : '날짜를 누르면 <b>그날 기록</b>을 바로 적을 수 있어요 · 좌우로 넘기면 나의 달력';
+      ? `<b>${escapeHtml(meName)}</b>${gaParticle(meName)} 적은 내역만 보는 달력 · 초록 도장은 <b>무지출</b>`
+      : '날짜를 누르면 <b>그날 기록</b>을 바로 적을 수 있어요 · 초록 도장은 <b>무지출</b>';
   }
 
   /* ---------- 선택한 날 내역 ---------- */
@@ -2093,7 +2206,18 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
     openSheet(settingsSheet);
   });
 
+  function renderCloseDayOptions() {
+    const sel = $('#closeDaySelect');
+    if (!sel) return;
+    let html = '<option value="last">매월 말일</option>';
+    for (let d = 1; d <= 28; d++) html += `<option value="${d}">매월 ${d}일</option>`;
+    sel.innerHTML = html;
+    const cur = closeDaySetting();
+    sel.value = cur === 'last' ? 'last' : String(cur);
+  }
+
   function renderSettingsState() {
+    renderCloseDayOptions();
     $$('#meSeg input[name="me"]').forEach(r => { r.checked = r.value === state.me; });
     const startPref = store.get(LS.startCal) === 'mine' ? 'mine' : 'shared';
     $$('#startSeg input[name="startCal"]').forEach(r => { r.checked = r.value === startPref; });
@@ -2103,6 +2227,12 @@ input[type="search"].text-input{-webkit-appearance:none;appearance:none}
       note.innerHTML = `‘나의 달력’은 이 기기에서 <b>${escapeHtml(meName)}</b>${gaParticle(meName)} 적은 내역만 모아 봅니다. 두 분이 각자 폰에서 자기 이름을 골라 두세요.`;
     }
   }
+
+  $('#closeDaySelect').addEventListener('change', (ev) => {
+    const v = ev.target.value;
+    store.set(LS.closeDay, v === 'last' ? 'last' : String(Number(v) || 'last'));
+    renderAll();
+  });
 
   $$('#meSeg input[name="me"]').forEach(r => r.addEventListener('change', () => {
     if (!r.checked) return;
